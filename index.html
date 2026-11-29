@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-V6K5IDTA/kge1vbV8S1w/tCSIswi7ThLtaopaxoKyBk='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://rxwbfciljrholydsikfq.supabase.co">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-eCQ3UaClqXz0rtz6iqZA3E0vWKteJgZph/ZyChduyhc='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://rxwbfciljrholydsikfq.supabase.co">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -121,6 +121,8 @@ h3 { font-size: 17px; margin: 6px 0 0; color: var(--vert); }
 .grands { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .grand { min-height: 76px; border-radius: 12px; border: 2px solid var(--vert); background: #fff; color: var(--vert); font: inherit; font-size: 18px; font-weight: 700; padding: 10px; cursor: pointer; }
 .grand.plein { background: var(--vert); color: #fff; }
+.colonne { display: flex; flex-direction: column; gap: 10px; }
+.colonne .grand { min-height: 56px; font-size: 16px; }
 .somme { font-family: Archivo, system-ui, sans-serif; font-size: 34px; font-weight: 700; }
 .personne { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; min-height: 56px; padding: 8px 0; border-top: 1px solid #E3E9E6; text-decoration: none; color: var(--texte); }
 .personne > span:first-child { display: flex; flex-direction: column; min-width: 0; }
@@ -479,8 +481,8 @@ function bailDuMois(logementId, k) {
 }
 
 // mois à créer pour que les loyers soient dus jusqu'au mois « k »
-// l'historique repris des fichiers s'arrête en octobre 2026 : pour un locataire parti,
-// on ne crée jamais de loyer dû dans cette période (ce seraient de fausses dettes)
+// l'historique repris des fichiers s'arrête en octobre 2026 : on ne crée jamais tout seul
+// un loyer dû avant novembre 2026 (ce seraient de fausses dettes)
 function moisAPreparer(k) {
   const lignes = [], suivi = cleMois('2026-11-01');
   for (const b of D.baux) {
@@ -488,7 +490,7 @@ function moisAPreparer(k) {
     const connus = (X.moisBail.get(b.id) || []).map((m) => cleMois(m.mois));
     const fin = b.date_sortie ? Math.min(k, cleMois(b.date_sortie)) : k;
     const suite = connus.length ? Math.max(...connus) + 1 : cleMois(b.date_entree);
-    for (let m = b.date_sortie ? Math.max(suite, suivi) : suite; m <= fin; m++) lignes.push({ bail_id: b.id, mois: isoMois(m), du: b.loyer });
+    for (let m = Math.max(suite, suivi); m <= fin; m++) lignes.push({ bail_id: b.id, mois: isoMois(m), du: b.loyer });
   }
   return lignes;
 }
@@ -631,7 +633,7 @@ function grille(vue, { auClic, argent = true } = {}) {
   const lignes = vue.lignes.map((l) => {
     const r = [h('strong', null, l.lot), l.nom, l.loyer ? f(l.loyer) : '–', ...l.cases.map((c) => {
       const [t, g] = contenuCase(c);
-      return auClic && c.bail ? h('button', { type: 'button', class: 'case ' + g, 'aria-label': l.lot + ' ' + MOIS_L[c.mois % 12] + ' : ' + t, onclick: () => auClic(c) }, t) : h('span', { class: 'case ' + g }, t);
+      return auClic && (c.bail || c.logement) ? h('button', { type: 'button', class: 'case ' + g, 'aria-label': l.lot + ' ' + MOIS_L[c.mois % 12] + ' : ' + t, onclick: () => auClic(c) }, t) : h('span', { class: 'case ' + g }, t);
     })];
     if (avecArr) r.push(l.arrieres ? f(l.arrieres) : '–');
     if (avecAv) r.push(l.avances ? f(l.avances) : '–');
@@ -676,7 +678,66 @@ function annulerPaiement(p, apres) {
 }
 
 // détail d'un mois d'un locataire
+// case sans locataire : ajouter quelqu'un, ou corriger les dates du locataire d'avant ou d'après
+function ouvrirVide(c) {
+  const l = X.logement.get(c.logement), k = c.mois, mois = isoMois(k);
+  const voisin = (dAvant) => (X.bauxLogement.get(l.id) || []).filter((b) => (dAvant ? b.date_sortie && cleMois(b.date_sortie) < k : cleMois(b.date_entree) > k))
+    .sort((x, y) => (dAvant ? y.date_sortie.localeCompare(x.date_sortie) : x.date_entree.localeCompare(y.date_entree)))[0];
+  const avant = voisin(true), apres = voisin(false);
+  const decaler = (iso, n) => { const d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+  const finDuMois = decaler(isoMois(k + 1), -1);
+  const montrer = async (bail) => { await charger(['baux', 'locataires', 'mois_loyer']); afficher(); setTimeout(() => ouvrirMois({ bail, mois: k, logement: l.id })); };
+  fenetre(immeuble(l.immeuble_id).nom + ' ' + l.code + ' · ' + moisTxt(mois), (d) => {
+    const puis = (action) => () => { fermer(d); action(); };
+    const choisir = (t, action, genre = '') => h('button', { type: 'button', class: 'grand ' + genre, onclick: puis(action) }, t);
+    return [h('p', null, 'Aucun locataire noté pour ce mois' + (l.usage === 'reserve' ? ' (logement réservé).' : l.usage === 'famille' ? ' (logement de la famille).' : '.')),
+      h('div', { class: 'colonne' },
+        // personne après : une entrée normale ; sinon un locataire déjà reparti
+        choisir('Ajouter un locataire', () => (apres ? ancienLocataire(l, mois, finDuMois < apres.date_entree ? finDuMois : decaler(apres.date_entree, -1), apres, montrer)
+          : nouveauLocataire(l, k === cleMois(aujourdhui()) ? aujourdhui() : mois)), 'plein'),
+        avant ? choisir(nomDe(avant) + ' était encore là (sortie notée : ' + jour(avant.date_sortie) + ')', () => saisir('Sortie de ' + nomDe(avant), [
+          { n: 'sortie', t: 'Nouvelle date de sortie', type: 'date', v: apres && apres.date_entree <= finDuMois ? decaler(apres.date_entree, -1) : finDuMois },
+          ...(apres ? [] : [{ n: 'present', t: 'Toujours là (annuler son départ)', type: 'case' }]),
+        ], 'Enregistrer', async (v) => {
+          if (v.present) await api.fonction('annuler_depart', { p_bail: avant.id });
+          else {
+            if (!v.sortie || cleMois(v.sortie) < k) throw new Error('Choisissez une date de sortie en ' + moisTxt(mois) + ' ou après.');
+            if (apres && v.sortie >= apres.date_entree) throw new Error(nomDe(apres) + ' est entré le ' + jour(apres.date_entree) + ' : la sortie doit être avant.');
+            await api.modifier('baux', { id: avant.id }, { date_sortie: v.sortie });
+            for (const m of (X.moisBail.get(avant.id) || []).filter((x) => x.note === 'Après le départ' && x.mois <= v.sortie)) await api.modifier('mois_loyer', { id: m.id }, { du: avant.loyer, note: '' });
+          }
+          await montrer(avant.id);
+        })) : null,
+        apres ? choisir(nomDe(apres) + ' était déjà là (entrée notée : ' + jour(apres.date_entree) + ')', () => saisir('Entrée de ' + nomDe(apres), [
+          { n: 'entree', t: 'Nouvelle date d’entrée', type: 'date', v: avant && avant.date_sortie >= mois ? decaler(avant.date_sortie, 1) : mois, requis: true },
+        ], 'Enregistrer', async (v) => {
+          if (cleMois(v.entree) > k) throw new Error('Choisissez une date d’entrée en ' + moisTxt(mois) + ' ou avant.');
+          if (avant && v.entree <= avant.date_sortie) throw new Error(nomDe(avant) + ' est sorti le ' + jour(avant.date_sortie) + ' : l’entrée doit être après.');
+          await api.modifier('baux', { id: apres.id }, { date_entree: v.entree, entree_approx: false });
+          await montrer(apres.id);
+        })) : null,
+        choisir('Modifier le logement (loyer, réservé, famille)', () => modifierLogement(l))),
+    ];
+  });
+}
+function ancienLocataire(l, entree, sortie, apres, montrer) {
+  const id = crypto.randomUUID(), bail = crypto.randomUUID();
+  saisir('Ancien locataire · ' + immeuble(l.immeuble_id).nom + ' ' + l.code, [
+    { n: 'nom', t: 'Nom et prénom', requis: true },
+    { n: 'entree', t: 'Date d’entrée', type: 'date', v: entree, requis: true },
+    { n: 'sortie', t: 'Date de sortie', type: 'date', v: sortie, requis: true },
+    { n: 'loyer', t: 'Loyer par mois (F)', type: 'montant', v: l.loyer || apres.loyer, requis: true },
+  ], 'Enregistrer', async (v) => {
+    if (v.sortie < v.entree) throw new Error('La date de sortie est avant la date d’entrée.');
+    const gene = (X.bauxLogement.get(l.id) || []).find((b) => v.entree <= (b.date_sortie || '9999-12-31') && v.sortie >= b.date_entree);
+    if (gene) throw new Error('Ces dates touchent celles de ' + nomDe(gene) + ' (' + jour(gene.date_entree) + (gene.date_sortie ? ' au ' + jour(gene.date_sortie) : ', toujours là') + ').');
+    await api.completer('locataires', [{ id, nom: v.nom }], 'id');
+    await api.completer('baux', [{ id: bail, logement_id: l.id, locataire_id: id, date_entree: v.entree, date_sortie: v.sortie, loyer: v.loyer }], 'id');
+    await montrer(bail);
+  }, h('p', null, 'Locataire déjà reparti. Ensuite, touchez ses mois pour encaisser ou noter le loyer dû.'));
+}
 function ouvrirMois(c) {
+  if (!c.bail) return ouvrirVide(c);
   const b = X.bail.get(c.bail), cle = isoMois(c.mois);
   let boite;
   const refaire = () => { if (boite.isConnected) fermer(boite); ouvrirMois(c); };
@@ -1047,10 +1108,10 @@ function pageLoyers() {
 }
 
 // ----- Locataires
-function nouveauLocataire(l) {
+function nouveauLocataire(l, date) {
   saisir('Nouveau locataire · ' + immeuble(l.immeuble_id).nom + ' ' + l.code, [
     { n: 'nom', t: 'Nom et prénom', requis: true }, { n: 'telephone', t: 'Téléphone (WhatsApp)', type: 'tel' },
-    { n: 'entree', t: 'Date d’entrée', type: 'date', v: aujourdhui(), requis: true },
+    { n: 'entree', t: 'Date d’entrée', type: 'date', v: date || aujourdhui(), requis: true },
     { n: 'loyer', t: 'Loyer par mois (F)', type: 'montant', v: l.loyer, requis: true },
     { n: 'prevue', t: 'Caution demandée (F)', type: 'montant', v: l.loyer * Number(parametre('caution_mois') || 2) },
     { n: 'caution', t: 'Caution reçue maintenant (F)', type: 'montant', v: 0 },
