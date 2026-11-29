@@ -1,0 +1,1211 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-SrjBAxn38LhJQf6tP6LZy9qls9yi1P5b2dPRlaykWHw='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://rxwbfciljrholydsikfq.supabase.co">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#14463A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Immobilier">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADNElEQVR4Xu3dzW0VQRCFUYwIgQgIgw07wmJBZiRCLAgZmT8bvYs93VXV5+wteZqrb57agO/efnz/Ch7z2rHwFOPAOMgpB8pBTjlQDnLKgXKQUw6Ug5xyoBzklAPlIKccKAc55UA5yCkHykFOOVAOcsqBcpBTDpSDnHKgHOSUA+UgpxwoBznl+M3Xzx/yMxzLOH66X4Z9PDCOH37dhH3cM47v/l6DfRjH48u4Zx93J/9Xkzf+8b/79GXsZ85/Ove1cuMyTk7IoeO4fRknv2JOHEe6jGP3cdw4/m8ZZ+7jrHE8ZxkH7uOgcTx/Gaft45RxvNQyjtrHEeN42WWcs4/hl2BXzOIPg6/IJpdjwTJmX5GNHceaZcx+xcwcx8plDN7HwHGsX8bUfUwbx65ljNzHqHHsXca8fcwZR4VlDNvHkHHUWcakfbS/BKs2i0lXZL3LUXwZ3a/IGo+j/jK6v2K6jqPLMlrvo+U4ei2j7z76jaPjMpruo9k4+i6j4z46jaP7Mtrto804Ziyj1z4aXIJNmkWvK7Lq5Ri8jPpXZKXHMXsZ9V8xdcdxwjKK76PoOM5ZRuV9VBzHacsou49y4zhzGTX3UWscJy+j4D4KjcMyqu2jxCWYWTxq+z+03F8Oy3jK9pPZPI7tz1/c3vPZOY69T97FxlPaNo6Nz9zOrrPaM45dT9vXlhPbMI4tzznA+nNbPY71TzjJ4tNbOo7FzzbSyjNcdAm28pEOseCKbEU5LOMKC0718nEseIZjXX22147j6u+eS0/4wnFc+n3z4LpzXvSB9HbXPWoLCz5m3u7CctCdcfAk48A4yCkHykFOOVAOcsqBcpBTDpSDnHKgHOTe5F/Sz0U/Bx//twu8VvBaIaccKAc55UA5yCkHykFOOVAOcsqBcpBTDpSDnHKgHOSUA+UgpxwoBznlQDnIKQfKQU45UA5yyoFykFMOlIOccqAc5JQD5SCnHCgHOeVAOcgpB8pBrtzvlaUOrxW8VsgpB8pBTjlQDnLKgXKQUw6Ug5xyoBzklAPlIKccKAc55UA5yCkHykFOOVAOcsqBcpBTDpSDnHKgHOSUA+UgpxwoBznlQDnIfQNElbvVRlildgAAAABJRU5ErkJggg==">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADNElEQVR4Xu3dzW0VQRCFUYwIgQgIgw07wmJBZiRCLAgZmT8bvYs93VXV5+wteZqrb57agO/efnz/Ch7z2rHwFOPAOMgpB8pBTjlQDnLKgXKQUw6Ug5xyoBzklAPlIKccKAc55UA5yCkHykFOOVAOcsqBcpBTDpSDnHKgHOSUA+UgpxwoBznl+M3Xzx/yMxzLOH66X4Z9PDCOH37dhH3cM47v/l6DfRjH48u4Zx93J/9Xkzf+8b/79GXsZ85/Ove1cuMyTk7IoeO4fRknv2JOHEe6jGP3cdw4/m8ZZ+7jrHE8ZxkH7uOgcTx/Gaft45RxvNQyjtrHEeN42WWcs4/hl2BXzOIPg6/IJpdjwTJmX5GNHceaZcx+xcwcx8plDN7HwHGsX8bUfUwbx65ljNzHqHHsXca8fcwZR4VlDNvHkHHUWcakfbS/BKs2i0lXZL3LUXwZ3a/IGo+j/jK6v2K6jqPLMlrvo+U4ei2j7z76jaPjMpruo9k4+i6j4z46jaP7Mtrto804Ziyj1z4aXIJNmkWvK7Lq5Ri8jPpXZKXHMXsZ9V8xdcdxwjKK76PoOM5ZRuV9VBzHacsou49y4zhzGTX3UWscJy+j4D4KjcMyqu2jxCWYWTxq+z+03F8Oy3jK9pPZPI7tz1/c3vPZOY69T97FxlPaNo6Nz9zOrrPaM45dT9vXlhPbMI4tzznA+nNbPY71TzjJ4tNbOo7FzzbSyjNcdAm28pEOseCKbEU5LOMKC0718nEseIZjXX22147j6u+eS0/4wnFc+n3z4LpzXvSB9HbXPWoLCz5m3u7CctCdcfAk48A4yCkHykFOOVAOcsqBcpBTDpSDnHKgHOTe5F/Sz0U/Bx//twu8VvBaIaccKAc55UA5yCkHykFOOVAOcsqBcpBTDpSDnHKgHOSUA+UgpxwoBznlQDnIKQfKQU45UA5yyoFykFMOlIOccqAc5JQD5SCnHCgHOeVAOcgpB8pBrtzvlaUOrxW8VsgpB8pBTjlQDnLKgXKQUw6Ug5xyoBzklAPlIKccKAc55UA5yCkHykFOOVAOcsqBcpBTDpSDnHKgHOSUA+UgpxwoBznlQDnIfQNElbvVRlildgAAAABJRU5ErkJggg==">
+<title>Gestion Immobilière Dioumanéra et Fils</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root { --vert: #14463A; --sable: #F2C879; --fond: #F3F5F4; --texte: #17211E; --gris: #4D5C57; --trait: #D5DEDA; color-scheme: light; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--fond); color: var(--texte); font: 16px/1.4 'Source Sans 3', system-ui, sans-serif; font-variant-numeric: tabular-nums; -webkit-text-size-adjust: 100%; }
+h1, h2, strong.titre-police { font-family: Archivo, system-ui, sans-serif; }
+h1 { font-size: 22px; color: var(--vert); margin: 0 0 12px; }
+h2 { font-size: 19px; margin: 0; }
+p { margin: 0; }
+a { color: var(--vert); }
+header { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--vert); color: #fff; padding: calc(10px + env(safe-area-inset-top)) 16px 10px; }
+.marque { display: flex; flex-direction: column; }
+.marque span { color: var(--sable); font-size: 14px; }
+.marque strong { font-family: Archivo, system-ui, sans-serif; font-size: 20px; }
+nav { display: flex; gap: 2px; overflow-x: auto; background: #fff; border-bottom: 1px solid var(--trait); position: sticky; top: 0; z-index: 5; padding: 0 8px; }
+nav a { flex: 0 0 auto; padding: 13px 14px 10px; text-decoration: none; font-weight: 700; border-bottom: 4px solid transparent; }
+nav a.actif { border-color: var(--sable); background: #EAF0ED; }
+main { display: flex; flex-direction: column; gap: 14px; padding: 14px 14px 60px; max-width: 1400px; margin: 0 auto; }
+.carte { display: flex; flex-direction: column; gap: 12px; background: #fff; border-radius: 12px; padding: 16px; min-width: 0; }
+.cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+.titre { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.sous, small { color: var(--gris); }
+.note { color: var(--gris); font-size: 14px; }
+.vide { color: var(--gris); padding: 8px 0; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid var(--vert); background: #fff; color: var(--vert); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.btn.plein { background: var(--vert); color: #fff; }
+.btn.petit { min-height: 38px; padding: 0 10px; font-size: 14px; }
+.btn.danger { color: #B00000; border-color: #B00000; background: #fff; }
+.btn.violet { color: #7B1FA2; border-color: #7B1FA2; }
+.btn.wa { background: #0B6B43; border-color: #0B6B43; color: #fff; }
+.btn.petit + .btn.wa, .actions .btn.petit ~ .wa { min-height: 38px; font-size: 14px; padding: 0 10px; }
+.btn.leger { border-color: var(--trait); }
+.btn.clair { background: transparent; color: #fff; border-color: #fff; }
+.btn:disabled { opacity: .5; }
+.btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #E0A100; outline-offset: 2px; }
+.fichier { position: relative; overflow: hidden; }
+.fichier input { position: absolute; inset: 0; opacity: 0; }
+.choix { display: flex; flex-wrap: wrap; gap: 8px; }
+.choix button { min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid var(--vert); background: #fff; color: var(--vert); font: inherit; font-weight: 700; }
+.choix button.actif { background: var(--vert); color: #fff; }
+select, input, textarea { font: inherit; font-size: 16px; min-height: 44px; border: 1px solid #8A9B95; border-radius: 8px; padding: 6px 10px; background: #fff; color: var(--texte); max-width: 100%; }
+input[type=checkbox] { width: 26px; height: 26px; min-height: 0; accent-color: var(--vert); }
+.champs { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; align-items: start; }
+.champs label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; min-width: 0; }
+.champs label.coche { flex-direction: row; align-items: center; gap: 10px; min-height: 44px; align-self: end; }
+.champs input:not([type=checkbox]), .champs select, .champs textarea { width: 100%; }
+form { display: flex; flex-direction: column; gap: 12px; }
+form > .btn { align-self: flex-start; }
+.erreur { background: #FFF0EE; color: #B00000; border: 1px solid #B00000; border-radius: 8px; padding: 10px 12px; font-weight: 700; }
+.chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.chiffre { display: flex; flex-direction: column; background: var(--fond); border-radius: 10px; padding: 10px 12px; }
+.chiffre span { color: var(--gris); font-size: 14px; }
+.chiffre strong { font-family: Archivo, system-ui, sans-serif; font-size: 21px; }
+.chiffre.rouge strong, .texte-rouge { color: #B00000; }
+.chiffre.vert strong { color: #15803D; }
+.chiffre.violet strong { color: #7B1FA2; }
+.bandeau { display: flex; flex-direction: column; gap: 2px; background: #FFF6E3; border: 1px solid #E9C77F; border-radius: 10px; padding: 10px 12px; text-decoration: none; color: var(--texte); }
+.defile { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th { background: var(--vert); color: #fff; text-align: left; padding: 8px; font-weight: 700; white-space: nowrap; }
+td { padding: 8px; border-bottom: 1px solid #E3E9E6; vertical-align: middle; }
+th.d, td.d { text-align: right; white-space: nowrap; }
+th.m { text-align: center; }
+tfoot td { background: #EAF0ED; font-weight: 700; }
+tr.annule td { color: #6B7773; background: #ECEEED; text-decoration: line-through; }
+tr.annule td:last-child { text-decoration: none; }
+.grille table { font-size: 13px; }
+.grille th, .grille td { padding: 4px 3px; }
+.grille td:nth-child(2) { min-width: 110px; }
+.grille th:first-child, .grille td:first-child { position: sticky; left: 0; background: #fff; z-index: 1; white-space: nowrap; padding-left: 6px; }
+.grille th:first-child { background: var(--vert); }
+.grille tfoot td:first-child { background: #EAF0ED; }
+.grille td.m { min-width: 66px; }
+.case { display: flex; align-items: center; justify-content: center; text-align: center; width: 100%; min-height: 40px; border: 1px solid #E3E9E6; border-radius: 6px; padding: 2px 3px; font: inherit; font-weight: 600; background: #fff; color: #3F4A46; }
+button.case { cursor: pointer; }
+.vert { --f: #15803D; --t: #fff; } .jaune { --f: #FFE100; --t: #17211E; } .rouge { --f: #D50000; --t: #fff; } .violet { --f: #7B1FA2; --t: #fff; }
+.orange { --f: #FF7A00; --t: #17211E; } .bleu { --f: #1565C0; --t: #fff; } .cyan { --f: #00B8D4; --t: #17211E; } .ancien { --f: #F6D5D5; --t: #6E0000; }
+.case:is(.vert, .jaune, .rouge, .violet, .orange, .bleu, .cyan, .ancien), .pastille, .legende i { background: var(--f); color: var(--t); border-color: transparent; }
+.pastille { display: inline-block; border-radius: 20px; padding: 3px 10px; font-weight: 700; font-size: 14px; white-space: nowrap; }
+.legende { display: flex; flex-wrap: wrap; gap: 6px 16px; list-style: none; margin: 0; padding: 0; font-weight: 600; font-size: 14px; }
+.legende li { display: flex; align-items: center; gap: 6px; }
+.legende i { width: 18px; height: 18px; border-radius: 4px; }
+.comptes { display: flex; flex-direction: column; max-width: 640px; width: 100%; align-self: flex-end; }
+.ligne { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid #E3E9E6; }
+.ligne strong { white-space: nowrap; }
+.ligne.detail { padding-left: 16px; color: var(--gris); font-size: 14px; }
+.ligne.net { font-size: 19px; border-top: 3px solid var(--vert); }
+dialog { width: min(720px, calc(100vw - 20px)); max-height: 92vh; overflow-y: auto; border: 0; border-radius: 14px; padding: 18px; color: var(--texte); }
+dialog[open] { display: flex; flex-direction: column; gap: 14px; }
+dialog::backdrop { background: rgba(10, 30, 25, .55); }
+.recu { white-space: pre-wrap; font: inherit; background: var(--fond); border: 1px dashed #8A9B95; border-radius: 10px; padding: 12px; margin: 0; }
+.document { max-width: 100%; border-radius: 8px; }
+.pieces { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.piece { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; border: 2px dashed var(--trait); border-radius: 10px; padding: 12px; }
+.annonce { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: calc(100% - 28px); background: var(--vert); color: #fff; border-radius: 10px; padding: 12px 18px; font-weight: 700; z-index: 20; }
+.annonce.erreur { background: #B00000; }
+summary { cursor: pointer; font-weight: 700; min-height: 32px; }
+details[open] summary { margin-bottom: 10px; }
+.connexion { max-width: 460px; padding-top: 48px; }
+.attente { text-align: center; padding: 80px 20px; font-weight: 700; color: var(--vert); }
+.entete-impression { display: none; }
+@media (max-width: 600px) {
+  main { padding: 10px 10px 60px; }
+  .carte { padding: 12px; }
+  .grille th:nth-child(3), .grille td:nth-child(3) { display: none; }
+}
+@page { size: A4 landscape; margin: 9mm; }
+@media print {
+  header, nav, .ecran, .btn, .annonce, .actions { display: none !important; }
+  body { background: #fff; font-size: 12px; }
+  main { padding: 0; gap: 8px; max-width: none; }
+  .carte { padding: 0; }
+  .entete-impression { display: block; }
+  .defile { overflow: visible; }
+  .grille table { font-size: 9px; }
+  .grille td.m { min-width: 0; }
+  .grille td:nth-child(2) { min-width: 0; }
+  .grille th:first-child, .grille td:first-child { position: static; }
+  .case { min-height: 0; padding: 2px; }
+  button.case { border: 0; }
+  tr, .comptes { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript>Activez JavaScript pour utiliser l’application.</noscript>
+<script>
+(() => {
+'use strict';
+const SUPABASE_URL = 'https://rxwbfciljrholydsikfq.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_gANpP5I0I249MEIYiX55bQ_76TTq-hU';
+// ---------- Dialogue avec Supabase (sans bibliothèque externe)
+const CLE_SESSION = 'gi-session';
+let session = null;
+try { session = JSON.parse(localStorage.getItem(CLE_SESSION)); } catch (e) { session = null; }
+const garder = (s) => {
+  session = s;
+  try { if (s) localStorage.setItem(CLE_SESSION, JSON.stringify(s)); else localStorage.removeItem(CLE_SESSION); } catch (e) { /* mode privé */ }
+};
+
+function messageErreur(corps, statut) {
+  const m = (corps && (corps.message || corps.msg || corps.error_description || corps.error)) || '';
+  if (/Invalid login credentials/i.test(m)) return 'Adresse ou mot de passe incorrect.';
+  if (/un_seul_bail_ouvert/.test(m)) return 'Ce logement a déjà un locataire en place.';
+  if (/row-level security|permission denied/i.test(m)) return 'Action non autorisée pour ce compte.';
+  if (/baux_check/.test(m)) return 'La date de sortie est avant la date d’entrée.';
+  if (/duplicate key/.test(m)) return 'Cette ligne existe déjà.';
+  if (/PGRST202/.test((corps && corps.code) || '') || /Could not find the function/.test(m)) return 'Il manque le script 4 dans Supabase.';
+  if (/violates check constraint/.test(m)) return 'Une valeur saisie n’est pas acceptée. Vérifiez les montants.';
+  return m || 'Erreur ' + statut;
+}
+
+async function appel(chemin, { methode = 'GET', corps, entetes = {}, brut = false, connecte = true } = {}) {
+  if (connecte) await rafraichir();
+  const h = { apikey: SUPABASE_KEY, ...entetes };
+  if (connecte && session) h.Authorization = 'Bearer ' + session.access_token;
+  let data = corps;
+  if (corps !== undefined && !(corps instanceof Blob)) { h['Content-Type'] = 'application/json'; data = JSON.stringify(corps); }
+  let r;
+  try { r = await fetch(SUPABASE_URL + chemin, { method: methode, headers: h, body: data }); }
+  catch (e) { throw new Error('Pas de connexion Internet, ou le serveur ne répond pas.'); }
+  if (r.status === 401 && connecte) { garder(null); location.reload(); throw new Error('Reconnectez-vous.'); }
+  if (!r.ok) { let c = null; try { c = await r.json(); } catch (e) { /* vide */ } throw new Error(messageErreur(c, r.status)); }
+  if (brut) return r.blob();
+  const t = await r.text();
+  return t ? JSON.parse(t) : null;
+}
+
+let enCours = null;
+async function rafraichir() {
+  if (!session || session.expires_at - Date.now() / 1000 > 90) return;
+  if (!enCours) enCours = (async () => {
+    try {
+      const r = await fetch(SUPABASE_URL + '/auth/v1/token?grant_type=refresh_token', {
+        method: 'POST', headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ refresh_token: session.refresh_token }) });
+      if (r.ok) ouvrir(await r.json());
+      else if (r.status === 400 || r.status === 401) { garder(null); location.reload(); }
+    } catch (e) { /* hors connexion : on réessaiera */ } finally { enCours = null; }
+  })();
+  await enCours;
+}
+const ouvrir = (s) => garder({ access_token: s.access_token, refresh_token: s.refresh_token,
+  expires_at: s.expires_at || Math.round(Date.now() / 1000) + (s.expires_in || 3600), user: { id: s.user.id, email: s.user.email } });
+
+const api = {
+  utilisateur: () => session && session.user,
+  async connexion(email, password) {
+    ouvrir(await appel('/auth/v1/token?grant_type=password', { methode: 'POST', corps: { email, password }, connecte: false }));
+  },
+  async deconnexion() {
+    try { await appel('/auth/v1/logout?scope=local', { methode: 'POST' }); } catch (e) { /* tant pis */ }
+    garder(null);
+  },
+  motDePasse: (password) => appel('/auth/v1/user', { methode: 'PUT', corps: { password } }),
+  // lit toutes les lignes, par paquets (Supabase en rend 1000 au maximum)
+  async tout(table, ordre) {
+    const lignes = [];
+    for (;;) {
+      const p = await appel(`/rest/v1/${table}?select=*&order=${ordre}&limit=1000&offset=${lignes.length}`);
+      lignes.push(...p);
+      if (p.length < 1000) return lignes;
+    }
+  },
+  derniers: (table, n) => appel(`/rest/v1/${table}?select=*&order=id.desc&limit=${n}`),
+  async ajouter(table, ligne) {
+    const r = await appel('/rest/v1/' + table, { methode: 'POST', corps: ligne, entetes: { Prefer: 'return=representation' } });
+    return r[0];
+  },
+  async enregistrer(table, ligne, cle) {
+    const r = await appel(`/rest/v1/${table}?on_conflict=${cle}`, { methode: 'POST', corps: ligne,
+      entetes: { Prefer: 'return=representation,resolution=merge-duplicates' } });
+    return r[0];
+  },
+  async modifier(table, filtre, valeurs) {
+    const q = Object.entries(filtre).map(([k, v]) => k + '=eq.' + encodeURIComponent(v)).join('&');
+    const r = await appel(`/rest/v1/${table}?${q}`, { methode: 'PATCH', corps: valeurs, entetes: { Prefer: 'return=representation' } });
+    if (!r.length) throw new Error('Modification refusée.');
+    return r[0];
+  },
+  async supprimer(table, filtre) {
+    const q = Object.entries(filtre).map(([k, v]) => k + '=eq.' + encodeURIComponent(v)).join('&');
+    const r = await appel(`/rest/v1/${table}?${q}`, { methode: 'DELETE', entetes: { Prefer: 'return=representation' } });
+    if (!r.length) throw new Error('Suppression refusée.');
+  },
+  completer: (table, lignes, cle) => appel(`/rest/v1/${table}?on_conflict=${cle}`, { methode: 'POST', corps: lignes,
+    entetes: { Prefer: 'return=minimal,resolution=ignore-duplicates' } }),
+  fonction: (nom, args) => appel('/rest/v1/rpc/' + nom, { methode: 'POST', corps: args }),
+  envoyerFichier: (seau, nom, blob) => appel(`/storage/v1/object/${seau}/${nom}`, { methode: 'POST', corps: blob, entetes: { 'Content-Type': blob.type } }),
+  lireFichier: (seau, nom) => appel(`/storage/v1/object/authenticated/${seau}/${nom}`, { brut: true }),
+};
+// ---------- Petits outils d'affichage (tout texte passe par textContent)
+const MOIS_L = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const MOIS_C = ['Janv.', 'Févr.', 'Mars', 'Avril', 'Mai', 'Juin', 'Juil.', 'Août', 'Sept.', 'Oct.', 'Nov.', 'Déc.'];
+const f = (n) => (n < 0 ? '- ' : '') + String(Math.abs(Math.round(n || 0))).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const aujourdhui = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const jour = (d) => (d ? d.slice(0, 10).split('-').reverse().join('/') : '–');
+const moisTxt = (d) => (d ? MOIS_L[Number(d.slice(5, 7)) - 1] + ' ' + d.slice(0, 4) : '–');
+const cleMois = (d) => Number(d.slice(0, 4)) * 12 + Number(d.slice(5, 7)) - 1;
+const isoMois = (k) => Math.floor(k / 12) + '-' + String((k % 12) + 1).padStart(2, '0') + '-01';
+const somme = (l, g = (x) => x) => l.reduce((s, x) => s + g(x), 0);
+
+function h(nom, attrs, ...enfants) {
+  const e = document.createElement(nom);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (k === 'class') e.className = v;
+    else if (k === 'value') e.value = v;
+    else if (k === 'checked' || k === 'selected' || k === 'disabled') e[k] = true;
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of enfants.flat(Infinity)) if (c !== null && c !== undefined && c !== false) e.append(c.nodeType ? c : String(c));
+  return e;
+}
+const bouton = (texte, action, genre = '') => h('button', { type: 'button', class: 'btn ' + genre, onclick: action }, texte);
+const carte = (...c) => h('section', { class: 'carte' }, ...c);
+const titre = (t, ...actions) => h('div', { class: 'titre' }, h('h2', null, t), h('div', { class: 'actions' }, ...actions));
+const pastille = (t, genre) => h('span', { class: 'pastille ' + genre }, t);
+const chiffre = (nom, valeur, genre = '') => h('div', { class: 'chiffre ' + genre }, h('span', null, nom), h('strong', null, valeur));
+const choix = (liste, actuel, action) => h('div', { class: 'choix', role: 'group' },
+  liste.map(([v, t]) => h('button', { type: 'button', class: v === actuel ? 'actif' : '', 'aria-pressed': v === actuel ? 'true' : 'false', onclick: () => action(v) }, t)));
+const liste = (options, actuel, action, label) => h('select', { 'aria-label': label, onchange: (e) => action(e.target.value) },
+  options.map(([v, t]) => h('option', { value: v, selected: String(v) === String(actuel) }, t)));
+
+// cols : [titre, 'd' pour aligner à droite] ; lignes : tableaux de cellules, ou {cases, genre}
+function tableau(cols, lignes, { vide = 'Rien à afficher.', pied } = {}) {
+  const tr = (l, genre) => h('tr', { class: genre }, l.map((c, i) => h('td', { class: cols[i] && cols[i][1] }, c)));
+  if (!lignes.length) return h('p', { class: 'vide' }, vide);
+  return h('div', { class: 'defile' }, h('table', null,
+    h('thead', null, h('tr', null, cols.map((c) => h('th', { class: c[1] }, c[0])))),
+    h('tbody', null, lignes.map((l) => (Array.isArray(l) ? tr(l) : tr(l.cases, l.genre)))),
+    pied ? h('tfoot', null, pied.map((l) => tr(l))) : null));
+}
+
+function fermer(d) { d.close(); d.remove(); }
+function fenetre(nom, contenu) {
+  const d = h('dialog', null);
+  d.append(h('div', { class: 'titre' }, h('h2', null, nom), bouton('Fermer', () => fermer(d), 'leger')), ...[contenu(d)].flat().filter(Boolean));
+  d.addEventListener('cancel', (e) => { e.preventDefault(); fermer(d); });
+  document.body.append(d);
+  d.showModal();
+  return d;
+}
+function annonce(texte, genre = '') {
+  document.querySelectorAll('.annonce').forEach((x) => x.remove());
+  const a = h('div', { class: 'annonce ' + genre, role: 'status' }, texte);
+  (document.querySelector('dialog[open]') || document.body).append(a);
+  setTimeout(() => a.remove(), genre === 'erreur' ? 7000 : 3000);
+}
+async function essayer(action) {
+  try { await action(); return true; } catch (e) { annonce(e.message, 'erreur'); return false; }
+}
+
+// champs : {n, t (libellé), type: texte|montant|date|mois|liste|case|long|photo|motdepasse, v, options, aide, requis}
+function formulaire(champs, libelle, envoyer) {
+  const saisies = {};
+  const erreur = h('div', { class: 'erreur', role: 'alert', hidden: true });
+  const corps = champs.map((c) => {
+    let e;
+    if (c.type === 'liste') e = h('select', null, c.options.map(([v, t]) => h('option', { value: v, selected: String(v) === String(c.v) }, t)));
+    else if (c.type === 'case') e = h('input', { type: 'checkbox', checked: !!c.v });
+    else if (c.type === 'long') e = h('textarea', { rows: 3 }, c.v || '');
+    else if (c.type === 'photo') e = h('input', { type: 'file', accept: c.accept || 'image/*' });
+    else {
+      const type = { montant: 'number', date: 'date', mois: 'month', motdepasse: 'password', tel: 'tel' }[c.type] || 'text';
+      e = h('input', { type, inputmode: c.type === 'montant' ? 'numeric' : null, min: c.type === 'montant' ? 0 : null, step: c.type === 'montant' ? 1 : null,
+        autocomplete: c.type === 'motdepasse' ? 'new-password' : 'off' });
+      e.value = c.v === null || c.v === undefined ? '' : c.v;
+    }
+    saisies[c.n] = [c, e];
+    return h('label', { class: c.type === 'case' ? 'coche' : '' }, c.type === 'case' ? [e, h('span', null, c.t)] : [h('span', null, c.t), e], c.aide ? h('small', null, c.aide) : null);
+  });
+  const ok = h('button', { type: 'submit', class: 'btn plein' }, libelle);
+  return h('form', { novalidate: true, onsubmit: async (ev) => {
+    ev.preventDefault();
+    erreur.hidden = true;
+    try {
+      const v = {};
+      for (const [n, [c, e]] of Object.entries(saisies)) {
+        if (c.type === 'case') v[n] = e.checked;
+        else if (c.type === 'photo') v[n] = e.files[0] || null;
+        else if (c.type === 'montant') {
+          if (e.value === '') v[n] = null;
+          else { v[n] = Number(e.value); if (!Number.isInteger(v[n]) || v[n] < 0) throw new Error(c.t + ' : montant non valable.'); }
+        } else v[n] = e.value.trim();
+        if (c.requis && (v[n] === '' || v[n] === null)) throw new Error('À remplir : ' + c.t + '.');
+      }
+      ok.disabled = true;
+      await envoyer(v);
+    } catch (e) { erreur.textContent = e.message; erreur.hidden = false; erreur.scrollIntoView({ block: 'nearest' }); }
+    finally { ok.disabled = false; }
+  } }, h('div', { class: 'champs' }, corps), erreur, ok);
+}
+function saisir(nom, champs, libelle, envoyer, apres) {
+  return fenetre(nom, (d) => [apres || null, formulaire(champs, libelle, async (v) => { await envoyer(v); fermer(d); annonce('Enregistré'); })]);
+}
+function confirmer(texte, libelle, action, genre = 'plein') {
+  fenetre('Confirmer', (d) => [h('p', null, texte), h('div', { class: 'actions' },
+    bouton(libelle, async () => { if (await essayer(action)) { fermer(d); annonce('Enregistré'); } }, genre), bouton('Annuler', () => fermer(d)))]);
+}
+const wa = (numero, texte) => 'https://wa.me/' + String(numero || '').replace(/\D/g, '').replace(/^(\d{8})$/, '223$1') + '?text=' + encodeURIComponent(texte);
+const lienWa = (t, numero, texte) => h('a', { class: 'btn wa', href: wa(numero, texte), target: '_blank', rel: 'noopener' }, t);
+
+// réduit la photo avant envoi (stockage gratuit limité)
+async function reduire(fichier, cote = 1400) {
+  if (fichier.type === 'application/pdf') return fichier;
+  const img = await createImageBitmap(fichier);
+  const r = Math.min(1, cote / Math.max(img.width, img.height));
+  const c = h('canvas', null);
+  c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  return new Promise((ok, non) => c.toBlob((b) => (b ? ok(b) : non(new Error('Photo illisible.'))), 'image/jpeg', 0.78));
+}
+async function envoyerPhoto(seau, dossier, fichier) {
+  const blob = await reduire(fichier);
+  const nom = dossier + '/' + crypto.randomUUID() + (blob.type === 'application/pdf' ? '.pdf' : '.jpg');
+  await api.envoyerFichier(seau, nom, blob);
+  return nom;
+}
+async function voirFichier(seau, nom) {
+  await essayer(async () => {
+    const blob = await api.lireFichier(seau, nom);
+    const url = URL.createObjectURL(blob);
+    fenetre('Document', () => (blob.type === 'application/pdf'
+      ? h('a', { class: 'btn plein', href: url, download: 'document.pdf' }, 'Télécharger le PDF')
+      : h('img', { src: url, alt: 'Document enregistré', class: 'document' })));
+  });
+}
+// ---------- Données et calculs
+const TABLES = { proprietaires: 'id', immeubles: 'id', logements: 'immeuble_id,ordre', locataires: 'id', locataires_prive: 'locataire_id',
+  baux: 'id', mois_loyer: 'id', paiements: 'id', affectations: 'paiement_id,mois_loyer_id', mouvements_caution: 'id', depenses: 'date,id',
+  situations: 'immeuble_id,debut', operations: 'date,id', observations: 'saisi_le,id', parametres: 'cle', remises: 'date,id' };
+const D = {};
+let X = null; // index recalculés après chaque lecture
+
+async function charger(noms = Object.keys(TABLES)) {
+  const r = await Promise.all(noms.map((n) => api.tout(n, TABLES[n])));
+  noms.forEach((n, i) => { D[n] = r[i]; });
+  indexer();
+}
+const parCle = (l, k = 'id') => new Map(l.map((x) => [x[k], x]));
+const grouper = (l, g) => l.reduce((m, x) => { const k = g(x); if (!m.has(k)) m.set(k, []); m.get(k).push(x); return m; }, new Map());
+function indexer() {
+  if (!D.affectations) return;
+  const logement = parCle(D.logements), locataire = parCle(D.locataires), bail = parCle(D.baux), paiement = parCle(D.paiements), mois = parCle(D.mois_loyer);
+  const actifs = D.affectations.filter((a) => paiement.get(a.paiement_id) && !paiement.get(a.paiement_id).annule);
+  X = { logement, locataire, bail, paiement, mois,
+    prive: parCle(D.locataires_prive, 'locataire_id'),
+    parMois: grouper(actifs, (a) => a.mois_loyer_id),
+    parPaiement: grouper(D.affectations, (a) => a.paiement_id),
+    moisBail: grouper(D.mois_loyer, (m) => m.bail_id),
+    paiementsBail: grouper(D.paiements, (p) => p.bail_id),
+    bauxLogement: grouper(D.baux.filter((b) => !b.annule), (b) => b.logement_id),
+    cautionsBail: grouper(D.mouvements_caution, (c) => c.bail_id) };
+}
+
+const immeuble = (id) => D.immeubles.find((i) => i.id === id);
+const proprio = (id) => D.proprietaires.find((p) => p.id === id);
+const parametre = (cle) => (D.parametres.find((p) => p.cle === cle) || {}).valeur || '';
+const logementsDe = (imm) => D.logements.filter((l) => l.immeuble_id === imm).sort((a, b) => a.ordre - b.ordre);
+const immeubleDuBail = (b) => X.logement.get(b.logement_id).immeuble_id;
+const nomDe = (b) => X.locataire.get(b.locataire_id).nom;
+const telDe = (b) => (X.prive.get(b.locataire_id) || {}).telephone || '';
+const numeroRecu = (p) => (p.numero > 0 ? 'S-' + String(p.numero).padStart(4, '0') : 'Reprise');
+
+const payeMois = (m) => somme(X.parMois.get(m.id) || [], (a) => a.montant);
+const resteMois = (m) => (m.efface ? 0 : m.du - payeMois(m));
+// mois impayés jusqu'au mois « limite » compris
+const dettesBail = (b, limite = cleMois(aujourdhui()) - 1) => (X.moisBail.get(b.id) || [])
+  .filter((m) => cleMois(m.mois) <= limite && resteMois(m) > 0).sort((a, c) => a.mois.localeCompare(c.mois));
+const detteBail = (b) => somme(dettesBail(b), resteMois);
+const baux = (imm) => D.baux.filter((b) => !b.annule && immeubleDuBail(b) === imm);
+const parti = (b) => !!b.date_sortie && b.date_sortie <= aujourdhui();
+const occupant = (logementId) => (X.bauxLogement.get(logementId) || []).find((b) => !b.annule && !parti(b) && b.date_entree <= aujourdhui());
+const attendu = (logementId) => (X.bauxLogement.get(logementId) || []).find((b) => b.date_entree > aujourdhui());
+const soldeCaution = (b) => somme((X.cautionsBail.get(b.id) || []).filter((c) => !c.annule), (c) => (c.type === 'depot' ? c.montant : -c.montant));
+
+// bail qui occupe un logement un mois donné (le plus récent s'il y en a deux)
+function bailDuMois(logementId, k) {
+  const possibles = (X.bauxLogement.get(logementId) || [])
+    .filter((b) => cleMois(b.date_entree) <= k && (!b.date_sortie || cleMois(b.date_sortie) >= k))
+    .sort((a, b) => b.date_entree.localeCompare(a.date_entree));
+  return possibles.find((b) => (X.moisBail.get(b.id) || []).some((m) => cleMois(m.mois) === k)) || possibles[0];
+}
+
+// mois à créer pour que les loyers soient dus jusqu'au mois « k »
+// l'historique repris des fichiers s'arrête en octobre 2026 : pour un locataire parti,
+// on ne crée jamais de loyer dû dans cette période (ce seraient de fausses dettes)
+function moisAPreparer(k) {
+  const lignes = [], suivi = cleMois('2026-11-01');
+  for (const b of D.baux) {
+    if (b.annule || b.loyer <= 0) continue;
+    const connus = (X.moisBail.get(b.id) || []).map((m) => cleMois(m.mois));
+    const fin = b.date_sortie ? Math.min(k, cleMois(b.date_sortie)) : k;
+    const suite = connus.length ? Math.max(...connus) + 1 : cleMois(b.date_entree);
+    for (let m = b.date_sortie ? Math.max(suite, suivi) : suite; m <= fin; m++) lignes.push({ bail_id: b.id, mois: isoMois(m), du: b.loyer });
+  }
+  return lignes;
+}
+
+// lignes « dettes payées » des anciens fichiers, qui n'ont pas de logement précis
+const anciennesDe = (s) => {
+  const d = s.detail;
+  if (!d) return [];
+  if (d.anciennes) return d.anciennes;
+  if (d.source !== 'Reprise des fichiers Excel') return [];
+  return d.lignes.filter((l) => l.type === 'dp').map((l) => ({ mois: s.debut.slice(0, 4) + '-' + String(l.mois).padStart(2, '0') + '-01', libelle: l.libelle, montant: l.montant }));
+};
+
+// calcul complet d'une période (mois a à z inclus, sous forme de clés)
+// « tout » : état d'aujourd'hui (paiements postérieurs compris), pour la grille des loyers
+function calculer(imm, a, z, tout = false) {
+  const debut = isoMois(a), apres = isoMois(z + 1);
+  const dans = (d) => d >= debut && d < apres;
+  const lignes = logementsDe(imm).map((l) => {
+    const cases = [], noms = [];
+    for (let k = a; k <= z; k++) {
+      const b = bailDuMois(l.id, k);
+      if (!b) { cases.push({ k: l.usage === 'reserve' ? 'r' : l.usage === 'famille' ? 'f' : 'v', p: 0, d: 0, mois: k, logement: l.id }); continue; }
+      if (!noms.includes(nomDe(b))) noms.push(nomDe(b));
+      const m = (X.moisBail.get(b.id) || []).find((x) => cleMois(x.mois) === k);
+      if (!m) { cases.push({ k: 'n', p: 0, d: 0, mois: k, logement: l.id, bail: b.id }); continue; }
+      const aff = (X.parMois.get(m.id) || []).filter((x) => tout || X.paiement.get(x.paiement_id).date < apres);
+      const p = somme(aff, (x) => x.montant);
+      const tard = aff.some((x) => cleMois(X.paiement.get(x.paiement_id).date) > k);
+      const ancienne = (m.note.match(/Dette notée à l’époque : (\d+) F/) || [])[1];
+      const d = m.efface ? m.du - p : Math.max(0, m.du - p);
+      const genre = m.efface && d > 0 ? 'e' : d > 0 ? 'd' : ancienne && !m.efface ? 'o' : p > 0 ? 'p' : 'n';
+      cases.push({ k: genre, p, d: genre === 'o' ? Number(ancienne) : d, tard: tard && d === 0, mois: k, logement: l.id, bail: b.id, ligne: m.id });
+    }
+    // argent reçu pendant la période, quel que soit le mois payé
+    let loyers = 0, arrieres = 0, avances = 0;
+    for (const b of X.bauxLogement.get(l.id) || []) {
+      for (const p of X.paiementsBail.get(b.id) || []) {
+        if (p.annule || !dans(p.date)) continue;
+        let reparti = 0;
+        for (const x of X.parPaiement.get(p.id) || []) {
+          const k = cleMois(X.mois.get(x.mois_loyer_id).mois);
+          reparti += x.montant;
+          if (k < a) arrieres += x.montant; else if (k > z) avances += x.montant; else loyers += x.montant;
+        }
+        loyers += p.montant - reparti;
+      }
+    }
+    return { logement: l.id, lot: l.code, loyer: l.loyer, nom: noms.join(' / ') || '–', cases, loyers, arrieres, avances, total: loyers + arrieres + avances };
+  });
+  const anciennes = D.situations.filter((s) => s.immeuble_id === imm).flatMap(anciennesDe).filter((l) => dans(l.mois));
+  const depenses = D.depenses.filter((d) => d.immeuble_id === imm && !d.annule && !d.gros_travaux && dans(d.date));
+  const total = somme(lignes, (l) => l.total) + somme(anciennes, (l) => l.montant);
+  const commission = Math.floor(total * Number(parametre('commission_pourcent') || 5) / 100);
+  const dep = somme(depenses, (d) => d.montant);
+  return { a, z, lignes, anciennes, depenses: depenses.map((d) => ({ date: d.date, libelle: d.libelle, montant: d.montant })),
+    total, commission, dep, net: total - commission - dep };
+}
+
+// copie figée enregistrée à la validation, ou issue des fichiers Excel
+function figee(s) {
+  const d = s.detail;
+  if (!d) return null;
+  if (d.format === 2) return { ...d.vue, total: s.total, commission: s.commission, dep: s.depenses, net: s.net };
+  const a = cleMois(s.debut), z = cleMois(s.fin), an = a - (a % 12);
+  const lignes = d.lots.map((l) => {
+    const cases = [...l.cases].map((c, i) => {
+      const m = d.premier_mois - 1 + i;
+      const genre = c === 'd' && l.paye[i] === 0 && l.dette[i] === 0 ? 'n' : c === 'e' ? 'e' : c;
+      return { k: genre, p: l.paye[i], d: l.dette[i], tard: l.tard.includes(m + 1), mois: an + m };
+    });
+    const loyers = somme(l.paye), arrieres = somme(Object.values(l.recupere));
+    return { lot: l.lot, loyer: l.loyer, nom: l.noms.map((n) => n[1]).join(' / ') || '–', cases, loyers, arrieres, avances: 0, total: loyers + arrieres };
+  });
+  const dates = (m) => s.debut.slice(0, 4) + '-' + String(m).padStart(2, '0') + '-01';
+  return { a, z, lignes, anciennes: anciennesDe(s), depenses: d.lignes.filter((x) => x.type === 'dep').map((x) => ({ date: dates(x.mois), libelle: x.libelle, montant: x.montant })),
+    total: s.total, commission: s.commission, dep: s.depenses, net: s.net };
+}
+const versementsDe = (s) => D.operations.filter((o) => !o.annule && o.type === 'versement' && o.situation_id === s.id);
+const periodeTxt = (a, z) => {
+  if (a === z) return MOIS_L[a % 12] + ' ' + Math.floor(a / 12);
+  if (Math.floor(a / 12) === Math.floor(z / 12)) return MOIS_L[a % 12] + ' à ' + MOIS_L[z % 12] + ' ' + Math.floor(z / 12);
+  return MOIS_L[a % 12] + ' ' + Math.floor(a / 12) + ' à ' + MOIS_L[z % 12] + ' ' + Math.floor(z / 12);
+};
+
+async function sauvegarde() {
+  await charger();
+  const copie = { application: 'Gestion Immobilière Dioumanéra et Fils', date: new Date().toISOString(), tables: {} };
+  for (const n of Object.keys(TABLES)) copie.tables[n] = D[n];
+  copie.tables.profils = await api.tout('profils', 'user_id');
+  copie.tables.journal = await api.tout('journal', 'id');
+  // les photos (pièces d'identité, factures, reçus) sont mises dans le même fichier
+  const photos = [];
+  for (const p of D.locataires_prive) for (const n of [p.piece_recto, p.piece_verso]) if (n) photos.push(['pieces', n]);
+  for (const x of [...D.depenses, ...D.operations]) if (x.justificatif) photos.push(['justificatifs', x.justificatif]);
+  copie.photos = {};
+  const manquantes = [];
+  for (let i = 0; i < photos.length; i++) {
+    const [seau, nom] = photos[i];
+    annonce('Sauvegarde des photos : ' + (i + 1) + ' sur ' + photos.length + '…');
+    try {
+      const blob = await api.lireFichier(seau, nom);
+      copie.photos[seau + '/' + nom] = await new Promise((ok, non) => {
+        const l = new FileReader();
+        l.onload = () => ok(l.result); l.onerror = () => non(l.error); l.readAsDataURL(blob);
+      });
+    } catch (e) { manquantes.push(seau + '/' + nom); }
+  }
+  copie.photos_manquantes = manquantes;
+  const url = URL.createObjectURL(new Blob([JSON.stringify(copie)], { type: 'application/json' }));
+  const a = h('a', { href: url, download: 'sauvegarde-immobilier-' + aujourdhui() + '.json' });
+  document.body.append(a); a.click(); a.remove();
+  if (manquantes.length) annonce('Sauvegarde faite, mais ' + manquantes.length + ' photo(s) n’ont pas pu être copiées. Réessayez.');
+  else {
+    annonce('Sauvegarde faite' + (photos.length ? ' avec ' + photos.length + ' photo(s)' : ''));
+    try { localStorage.setItem('gi-sauvegarde', aujourdhui()); } catch (e) { /* mode privé */ }
+  }
+}
+// ---------- Grille mois par mois (loyers et situations) et fenêtres communes
+const NOM_CASE = { v: 'Vide', r: 'Réservé', f: 'Famille' };
+function contenuCase(c) {
+  if (c.k === 'p') return [f(c.p), c.tard ? 'jaune' : 'vert'];
+  if (c.k === 'd') return [c.p ? f(c.p) + ' · dette ' + f(c.d) : 'Dette ' + f(c.d), 'rouge'];
+  if (c.k === 'o') return [c.p ? f(c.p) + ' · noté ' + f(c.d) : 'Noté ' + f(c.d), 'ancien'];
+  if (c.k === 'e') return [c.p ? f(c.p) + ' · effacé' : c.d ? 'Effacé ' + f(c.d) : 'Effacée', 'violet'];
+  if (NOM_CASE[c.k]) return [NOM_CASE[c.k], { v: 'orange', r: 'bleu', f: 'cyan' }[c.k]];
+  return ['–', ''];
+}
+const legende = () => h('ul', { class: 'legende' }, [['vert', 'Payé'], ['jaune', 'Dette payée'], ['rouge', 'Dette'], ['violet', 'Effacée'],
+  ['ancien', 'Ancienne dette notée, non réclamée'], ['orange', 'Vide'], ['bleu', 'Réservé'], ['cyan', 'Famille']].map(([c, t]) => h('li', null, h('i', { class: c }), t)));
+
+// vue : résultat de calculer() ou figee()
+function grille(vue, { auClic, argent = true } = {}) {
+  const mois = [];
+  for (let k = vue.a; k <= vue.z; k++) mois.push(k);
+  const avecArr = argent && vue.lignes.some((l) => l.arrieres), avecAv = argent && vue.lignes.some((l) => l.avances);
+  const cols = [['Logement'], ['Locataire'], ['Loyer', 'd'], ...mois.map((k) => [MOIS_C[k % 12], 'm'])];
+  if (avecArr) cols.push(['Arriérés reçus', 'd']);
+  if (avecAv) cols.push(['Avances', 'd']);
+  if (argent) cols.push(['Total reçu', 'd']);
+  const lignes = vue.lignes.map((l) => {
+    const r = [h('strong', null, l.lot), l.nom, l.loyer ? f(l.loyer) : '–', ...l.cases.map((c) => {
+      const [t, g] = contenuCase(c);
+      return auClic && c.bail ? h('button', { type: 'button', class: 'case ' + g, 'aria-label': l.lot + ' ' + MOIS_L[c.mois % 12] + ' : ' + t, onclick: () => auClic(c) }, t) : h('span', { class: 'case ' + g }, t);
+    })];
+    if (avecArr) r.push(l.arrieres ? f(l.arrieres) : '–');
+    if (avecAv) r.push(l.avances ? f(l.avances) : '–');
+    if (argent) r.push(h('strong', null, f(l.total)));
+    return r;
+  });
+  const parMois = (g) => mois.map((k, i) => f(somme(vue.lignes, (l) => g(l.cases[i]))));
+  const pied = [['Total payé', '', '', ...parMois((c) => c.p)], ['Reste dû', '', '', ...parMois((c) => (c.k === 'd' ? c.d : 0))]];
+  if (avecArr) { pied[0].push(f(somme(vue.lignes, (l) => l.arrieres))); pied[1].push(''); }
+  if (avecAv) { pied[0].push(f(somme(vue.lignes, (l) => l.avances))); pied[1].push(''); }
+  if (argent) { pied[0].push(f(somme(vue.lignes, (l) => l.total))); pied[1].push(''); }
+  return h('div', { class: 'grille' }, tableau(cols, lignes, { pied }));
+}
+
+// ---------- Encaissement, reçu et rappel
+const MODES = [['especes', 'Espèces'], ['mobile', 'Orange Money / mobile'], ['caution', 'Pris sur la caution'], ['banque', 'Banque']];
+const NOM_MODE = Object.fromEntries([...MODES, ['historique', 'Ancien fichier']]);
+const lieu = (b) => { const l = X.logement.get(b.logement_id); return immeuble(l.immeuble_id).nom + ' · ' + l.code; };
+
+function texteRecu(p) {
+  const b = X.bail.get(p.bail_id);
+  const lignes = (X.parPaiement.get(p.id) || []).map((a) => [X.mois.get(a.mois_loyer_id).mois, a.montant]).sort()
+    .map(([m, v]) => '• ' + (cleMois(m) < cleMois(p.date) ? 'Dette payée, ' : 'Loyer ') + moisTxt(m) + ' : ' + f(v) + ' F');
+  const reste = detteBail(b);
+  return [parametre('nom_societe'), 'Reçu ' + numeroRecu(p) + ' du ' + jour(p.date), 'Locataire : ' + nomDe(b), lieu(b),
+    'Somme reçue : ' + f(p.montant) + ' F CFA', ...lignes, reste ? 'Reste dû : ' + f(reste) + ' F' : 'Aucune dette à ce jour.'].join('\n');
+}
+function montrerRecu(p) {
+  const t = texteRecu(p), b = X.bail.get(p.bail_id);
+  fenetre('Reçu ' + numeroRecu(p), () => [h('pre', { class: 'recu' }, t), h('div', { class: 'actions' },
+    telDe(b) ? lienWa('Envoyer au locataire', telDe(b), t) : lienWa('Choisir le contact WhatsApp', '', t),
+    parametre('whatsapp_gerant') ? lienWa('M’envoyer le reçu', parametre('whatsapp_gerant'), t) : null)]);
+}
+function rappel(b) {
+  const d = dettesBail(b);
+  return 'Bonjour ' + nomDe(b) + ',\nSauf erreur de notre part, il reste ' + f(somme(d, resteMois)) + ' F CFA à régler pour ' + lieu(b) + ' (' +
+    d.map((m) => moisTxt(m.mois)).join(', ') + ').\nMerci.\n' + parametre('nom_societe');
+}
+function encaisser(b) {
+  const dette = detteBail(b);
+  saisir('Encaisser · ' + nomDe(b), [
+    { n: 'montant', t: 'Somme reçue (F)', type: 'montant', v: dette || b.loyer, requis: true },
+    { n: 'date', t: 'Date', type: 'date', v: aujourdhui(), requis: true },
+    { n: 'mode', t: 'Paiement', type: 'liste', v: 'especes', options: MODES.filter((m) => m[0] !== 'caution') },
+    { n: 'note', t: 'Note' },
+  ], 'Enregistrer le paiement', async (v) => {
+    const r = await api.fonction('encaisser', { p_bail: b.id, p_montant: v.montant, p_date: v.date, p_mode: v.mode, p_note: v.note });
+    await charger(['paiements', 'affectations', 'mois_loyer']);
+    afficher();
+    setTimeout(() => montrerRecu(X.paiement.get(r.paiement_id)));
+  }, h('p', null, lieu(b) + '. ' + (dette ? 'Dette : ' + f(dette) + ' F. ' : '') + 'La somme paie d’abord les mois les plus anciens.'));
+}
+function annulerPaiement(p, apres) {
+  confirmer('Annuler le paiement de ' + f(p.montant) + ' F du ' + jour(p.date) + ' (' + nomDe(X.bail.get(p.bail_id)) + ') ? Il reste visible dans l’historique, mais ne compte plus.',
+    'Annuler ce paiement', async () => { await api.modifier('paiements', { id: p.id }, { annule: true }); await charger(['paiements']); if (apres) apres(); afficher(); }, 'danger');
+}
+
+// détail d'un mois d'un locataire
+function ouvrirMois(c) {
+  const b = X.bail.get(c.bail), cle = isoMois(c.mois);
+  let boite;
+  const refaire = () => { if (boite.isConnected) fermer(boite); ouvrirMois(c); };
+  const majMois = async (m, valeurs) => { await api.modifier('mois_loyer', { id: m.id }, valeurs); await charger(['mois_loyer']); afficher(); };
+  boite = fenetre(nomDe(b) + ' · ' + moisTxt(cle), (d) => {
+    const m = (X.moisBail.get(b.id) || []).find((x) => x.mois === cle);
+    const aff = m ? D.affectations.filter((a) => a.mois_loyer_id === m.id) : [];
+    return [h('p', null, lieu(b)),
+      m ? h('div', { class: 'chiffres' }, chiffre('Dû', f(m.du)), chiffre('Payé', f(payeMois(m)), 'vert'),
+        chiffre(m.efface ? 'Effacé' : 'Reste', f(m.du - payeMois(m)), m.efface ? 'violet' : resteMois(m) ? 'rouge' : '')) : h('p', null, 'Aucun loyer noté pour ce mois.'),
+      m && m.note ? h('p', { class: 'note' }, m.note) : null,
+      aff.length ? tableau([['Date'], ['Reçu'], ['Pour ce mois', 'd'], ['']], aff.map((a) => {
+        const p = X.paiement.get(a.paiement_id);
+        return { genre: p.annule ? 'annule' : '', cases: [jour(p.date), numeroRecu(p) + (p.annule ? ' (annulé)' : ''), f(a.montant),
+          p.annule ? '' : h('div', { class: 'actions' }, bouton('Reçu', () => montrerRecu(p), 'petit'), bouton('Annuler', () => annulerPaiement(p, () => fermer(d)), 'petit danger'))] };
+      })) : null,
+      h('div', { class: 'actions' },
+        bouton('Encaisser', () => { fermer(d); encaisser(b); }, 'plein'),
+        m ? null : bouton('Noter ce loyer comme dû', async () => { if (await essayer(async () => { await api.ajouter('mois_loyer', { bail_id: b.id, mois: cle, du: b.loyer }); await charger(['mois_loyer']); afficher(); })) refaire(); }),
+        m ? bouton('Modifier le montant dû', () => saisir('Montant dû · ' + moisTxt(cle), [
+          { n: 'du', t: 'Montant dû (F)', type: 'montant', v: m.du, requis: true }, { n: 'note', t: 'Note', type: 'long', v: m.note }],
+        'Enregistrer', async (v) => { await majMois(m, v); refaire(); })) : null,
+        m && !m.efface && resteMois(m) > 0 ? bouton('Effacer la dette', () => confirmer('Effacer la dette de ' + f(resteMois(m)) + ' F (' + moisTxt(cle) + ') ?', 'Effacer la dette',
+          async () => { await majMois(m, { efface: true }); refaire(); }, 'violet'), 'violet') : null,
+        m && m.efface ? bouton('Rétablir la dette', async () => { if (await essayer(() => majMois(m, { efface: false }))) refaire(); }) : null,
+        bouton('Fiche du locataire', () => { fermer(d); location.hash = '#/fiche/' + b.id; }, 'leger'))];
+  });
+}
+
+// tableau des dettes en cours (toute l'équipe ou un immeuble)
+function listeDettes(imm) {
+  const l = D.baux.filter((b) => !b.annule && (!imm || immeubleDuBail(b) === imm) && detteBail(b) > 0)
+    .sort((a, b) => immeubleDuBail(a) - immeubleDuBail(b) || X.logement.get(a.logement_id).ordre - X.logement.get(b.logement_id).ordre);
+  return tableau([['Locataire'], ['Mois'], ['Reste dû', 'd'], ['']], l.map((b) => [
+    h('a', { href: '#/fiche/' + b.id }, h('strong', null, nomDe(b)), h('br'), h('small', null, lieu(b) + (parti(b) ? ' · parti' : ''))),
+    dettesBail(b).map((m) => moisTxt(m.mois)).join(', '), h('strong', { class: 'texte-rouge' }, f(detteBail(b))),
+    h('div', { class: 'actions' }, bouton('Encaisser', () => encaisser(b), 'petit plein'), lienWa('Rappel', telDe(b), rappel(b)))]),
+  { vide: 'Aucune dette en cours.', pied: l.length > 1 ? [['Total', '', f(somme(l, detteBail)), '']] : null });
+}
+// ---------- Pages
+const choix_ = { imm: 1, banque: 2, annee: new Date().getFullYear(), anDep: 0, anBanque: 0, periode: 'a' };
+const ongletsImm = (actuel, action, extra = []) => choix([...D.immeubles.slice().sort((a, b) => a.id - b.id).map((i) => [i.id, i.nom]), ...extra], actuel, action);
+const allerImm = (id) => { choix_.imm = id; afficher(); };
+const annees = (dates) => [...new Set([...dates.map((d) => Number(d.slice(0, 4))), new Date().getFullYear()])].sort((a, b) => b - a);
+
+// ----- Accueil
+function pageAccueil() {
+  const k = cleMois(aujourdhui());
+  const manquants = moisAPreparer(k);
+  let derniere = '';
+  try { derniere = localStorage.getItem('gi-sauvegarde') || ''; } catch (e) { /* mode privé */ }
+  const cartes = D.immeubles.slice().sort((a, b) => a.id - b.id).map((i) => {
+    const lots = logementsDe(i.id), loc = lots.filter((l) => occupant(l.id)), vides = lots.filter((l) => l.usage === 'location' && !occupant(l.id));
+    const tous = baux(i.id);
+    const brouillon = D.situations.filter((s) => s.immeuble_id === i.id && s.statut === 'brouillon').sort((a, b) => a.debut.localeCompare(b.debut))[0];
+    const calc = brouillon && calculer(i.id, cleMois(brouillon.debut), cleMois(brouillon.fin));
+    const sans = loc.filter((l) => occupant(l.id).caution_prevue === null).length;
+    return carte(h('h2', null, i.nom), h('p', { class: 'sous' }, 'Propriétaire : ' + proprio(i.proprietaire_id).nom),
+      h('div', { class: 'chiffres' }, chiffre('Logements occupés', loc.length + ' / ' + lots.length), chiffre('Dettes', f(somme(tous, detteBail)), somme(tous, detteBail) ? 'rouge' : ''),
+        chiffre('Cautions gardées', f(somme(tous, soldeCaution)))),
+      vides.length ? h('p', null, pastille('Vide', 'orange'), ' ' + vides.map((l) => l.code + (attendu(l.id) ? ' (arrivée prévue)' : '')).join(', ')) : null,
+      sans ? h('p', null, h('a', { href: '#/cautions', onclick: () => { choix_.imm = i.id; } }, sans + ' caution(s) à saisir')) : null,
+      calc ? h('a', { class: 'bandeau', href: '#/situation/' + brouillon.id }, h('strong', null, 'À valider : ' + periodeTxt(calc.a, calc.z)),
+        h('span', null, 'Encaissé ' + f(calc.total) + ' · commission ' + f(calc.commission) + ' · net ' + f(calc.net))) : null);
+  });
+  const duMois = D.mois_loyer.filter((m) => cleMois(m.mois) === k && !X.bail.get(m.bail_id).annule);
+  return [
+    h('div', { class: 'cartes' }, cartes),
+    carte(titre('Loyers de ' + moisTxt(isoMois(k))),
+      duMois.length ? h('p', null, duMois.filter((m) => resteMois(m) <= 0).length + ' payé(s) sur ' + duMois.length + ' · reçu ' + f(somme(duMois, payeMois)) + ' F · reste ' + f(somme(duMois, resteMois)) + ' F')
+        : h('p', null, 'Les loyers de ce mois ne sont pas encore notés comme dus.'),
+      manquants.length ? [bouton('Préparer les loyers jusqu’à ' + moisTxt(isoMois(k)), () => confirmer(
+        manquants.length + ' loyer(s) seront notés comme dus. Ceux qui ne seront pas payés deviendront des dettes le mois suivant. Les paiements déjà reçus restent à saisir.',
+        'Préparer les loyers', async () => { await api.completer('mois_loyer', moisAPreparer(k), 'bail_id,mois'); await charger(['mois_loyer']); afficher(); })),
+      h('p', { class: 'note' }, 'À faire quand vous commencez à suivre ce mois dans l’application.')] : null),
+    carte(titre('Dettes en cours'), listeDettes()),
+    carte(titre('Sauvegarde', bouton('Sauvegarder mes données', () => essayer(async () => { await sauvegarde(); afficher(); }), 'plein')),
+      h('p', null, derniere ? 'Dernière sauvegarde sur cet appareil : ' + jour(derniere) + '.' : 'Aucune sauvegarde faite sur cet appareil. Faites-en une chaque semaine.')),
+  ];
+}
+
+// ----- Loyers
+function pageLoyers() {
+  const imm = choix_.imm;
+  const ans = annees(D.mois_loyer.filter((m) => immeubleDuBail(X.bail.get(m.bail_id)) === imm).map((m) => m.mois));
+  const y = ans.includes(choix_.annee) ? choix_.annee : ans[0];
+  const connus = D.mois_loyer.filter((m) => m.mois.startsWith(String(y)) && immeubleDuBail(X.bail.get(m.bail_id)) === imm).map((m) => cleMois(m.mois) % 12);
+  const maintenant = cleMois(aujourdhui());
+  const dernier = Math.max(0, ...connus, y === Math.floor(maintenant / 12) ? maintenant % 12 : 0);
+  const vue = calculer(imm, y * 12, y * 12 + dernier, true);
+  return [ongletsImm(imm, allerImm),
+    carte(titre('Loyers ' + y, liste(ans.map((a) => [a, a]), y, (v) => { choix_.annee = Number(v); afficher(); }, 'Année')),
+      h('p', { class: 'note' }, 'Touchez une case pour voir, encaisser, corriger ou effacer.'), grille(vue, { auClic: ouvrirMois, argent: false }), legende()),
+    carte(titre('Dettes en cours'), listeDettes(imm))];
+}
+
+// ----- Locataires
+function nouveauLocataire(l) {
+  saisir('Nouveau locataire · ' + l.code, [
+    { n: 'nom', t: 'Nom et prénom', requis: true }, { n: 'telephone', t: 'Téléphone (WhatsApp)', type: 'tel' },
+    { n: 'entree', t: 'Date d’entrée', type: 'date', v: aujourdhui(), requis: true },
+    { n: 'loyer', t: 'Loyer par mois (F)', type: 'montant', v: l.loyer, requis: true },
+    { n: 'prevue', t: 'Caution demandée (F)', type: 'montant', v: l.loyer * Number(parametre('caution_mois') || 2) },
+    { n: 'caution', t: 'Caution reçue maintenant (F)', type: 'montant', v: 0 },
+    { n: 'avance', t: 'Avance de loyer reçue (F)', type: 'montant', v: 0 },
+  ], 'Enregistrer l’entrée', async (v) => {
+    if (occupant(l.id)) throw new Error('Ce logement a déjà un locataire en place.');
+    const t = await api.ajouter('locataires', { nom: v.nom });
+    const b = await api.ajouter('baux', { logement_id: l.id, locataire_id: t.id, date_entree: v.entree, loyer: v.loyer, caution_prevue: v.prevue });
+    if (v.telephone) await api.enregistrer('locataires_prive', { locataire_id: t.id, telephone: v.telephone }, 'locataire_id');
+    if (v.caution) await api.ajouter('mouvements_caution', { bail_id: b.id, date: aujourdhui(), type: 'depot', montant: v.caution });
+    if (v.avance) await api.fonction('encaisser', { p_bail: b.id, p_montant: v.avance, p_date: aujourdhui(), p_mode: 'especes', p_note: 'Avance à l’entrée' });
+    await charger(['baux', 'locataires', 'locataires_prive', 'mouvements_caution', 'mois_loyer', 'paiements', 'affectations']); location.hash = '#/fiche/' + b.id; afficher();
+  });
+}
+function modifierLogement(l) {
+  saisir('Logement ' + l.code, [
+    { n: 'loyer', t: 'Loyer demandé (F)', type: 'montant', v: l.loyer, requis: true },
+    { n: 'usage', t: 'Usage', type: 'liste', v: l.usage, options: [['location', 'Location'], ['reserve', 'Réservé (sans loyer)'], ['famille', 'Famille (sans loyer)']] },
+    { n: 'note', t: 'Note', type: 'long', v: l.note },
+  ], 'Enregistrer', async (v) => { await api.modifier('logements', { id: l.id }, v); await charger(['logements']); afficher(); });
+}
+const entreeTxt = (b) => (b.entree_approx ? moisTxt(b.date_entree) + ' (environ)' : jour(b.date_entree));
+function pageLocataires() {
+  const imm = choix_.imm, lots = logementsDe(imm);
+  const enPlace = lots.map((l) => [l, occupant(l.id)]);
+  const anciens = baux(imm).filter(parti).sort((a, b) => b.date_sortie.localeCompare(a.date_sortie));
+  const futurs = baux(imm).filter((b) => b.date_entree > aujourdhui());
+  const ligne = ([l, b]) => (b ? [h('strong', null, l.code), h('a', { href: '#/fiche/' + b.id }, nomDe(b)), entreeTxt(b), f(b.loyer),
+    b.caution_prevue === null && !soldeCaution(b) ? pastille('À saisir', 'jaune') : f(soldeCaution(b)),
+    detteBail(b) ? h('strong', { class: 'texte-rouge' }, f(detteBail(b))) : '–', telDe(b) || '–', h('a', { class: 'btn petit', href: '#/fiche/' + b.id }, 'Fiche')]
+    : [h('strong', null, l.code), pastille(l.usage === 'reserve' ? 'Réservé' : l.usage === 'famille' ? 'Famille' : 'Vide', l.usage === 'reserve' ? 'bleu' : l.usage === 'famille' ? 'cyan' : 'orange'),
+      attendu(l.id) ? 'Arrivée prévue' : l.note || '–', l.loyer ? f(l.loyer) : '–', '–', '–', '–',
+      h('div', { class: 'actions' }, l.usage === 'location' ? bouton('Nouveau locataire', () => nouveauLocataire(l), 'petit plein') : null, bouton('Logement', () => modifierLogement(l), 'petit'))]);
+  return [ongletsImm(imm, allerImm),
+    carte(titre('En place'), tableau([['Logement'], ['Locataire'], ['Entrée'], ['Loyer', 'd'], ['Caution', 'd'], ['Dette', 'd'], ['Téléphone'], ['']], enPlace.map(ligne))),
+    futurs.length ? carte(titre('Arrivées prévues'), tableau([['Logement'], ['Locataire'], ['Entrée'], ['Loyer', 'd'], ['Caution', 'd']],
+      futurs.map((b) => [X.logement.get(b.logement_id).code, h('a', { href: '#/fiche/' + b.id }, nomDe(b)), entreeTxt(b), f(b.loyer), f(soldeCaution(b))]))) : null,
+    carte(h('details', null, h('summary', null, 'Anciens locataires (' + anciens.length + ')'),
+      tableau([['Logement'], ['Locataire'], ['Entrée'], ['Sortie'], ['Dette', 'd']], anciens.map((b) => [X.logement.get(b.logement_id).code, h('a', { href: '#/fiche/' + b.id }, nomDe(b)),
+        entreeTxt(b), moisTxt(b.date_sortie), detteBail(b) ? f(detteBail(b)) : '–']))))];
+}
+
+// mois payés, dans l'ordre du calendrier
+const moisPayes = (p) => (X.parPaiement.get(p.id) || []).map((a) => X.mois.get(a.mois_loyer_id).mois).sort().map(moisTxt).join(', ');
+const tableauPaiements = (l) => tableau([['Date'], ['Reçu'], ['Somme', 'd'], ['Mode'], ['Mois payés'], ['']], l.map((p) => ({ genre: p.annule ? 'annule' : '', cases: [jour(p.date),
+  numeroRecu(p) + (p.annule ? ' (annulé)' : ''), f(p.montant), NOM_MODE[p.mode], moisPayes(p),
+  p.annule ? '' : h('div', { class: 'actions' }, bouton('Reçu', () => montrerRecu(p), 'petit'), bouton('Annuler', () => annulerPaiement(p), 'petit danger'))] })), { vide: 'Aucun paiement.' });
+
+function pageFiche(id) {
+  const b = X.bail.get(id);
+  if (!b) return [carte(h('p', null, 'Fiche introuvable.'))];
+  const loc = X.locataire.get(b.locataire_id), prive = X.prive.get(loc.id) || {};
+  const logement = X.logement.get(b.logement_id);
+  const paiements = (X.paiementsBail.get(b.id) || []).slice().sort((x, y) => y.date.localeCompare(x.date) || y.numero - x.numero);
+  const mois = (X.moisBail.get(b.id) || []).slice().sort((x, y) => y.mois.localeCompare(x.mois));
+  const autres = D.baux.filter((x) => x.locataire_id === loc.id && x.id !== b.id && !x.annule);
+  const photo = (cote, nom) => h('div', { class: 'piece' }, h('strong', null, 'Pièce d’identité, ' + nom),
+    prive['piece_' + cote] ? bouton('Voir', () => voirFichier('pieces', prive['piece_' + cote]), 'petit') : h('span', null, 'Pas encore de photo'),
+    h('label', { class: 'btn petit fichier' }, prive['piece_' + cote] ? 'Remplacer' : 'Ajouter la photo', h('input', { type: 'file', accept: 'image/*', onchange: (e) => {
+      const fichier = e.target.files[0];
+      if (fichier) essayer(async () => {
+        annonce('Envoi de la photo…');
+        const chemin = await envoyerPhoto('pieces', loc.id, fichier);
+        await api.enregistrer('locataires_prive', { locataire_id: loc.id, ['piece_' + cote]: chemin }, 'locataire_id');
+        await charger(['locataires_prive']); afficher(); annonce('Photo enregistrée');
+      });
+    } })));
+  const edition = formulaire([
+    { n: 'nom', t: 'Nom et prénom', v: loc.nom, requis: true, aide: autres.length ? 'Ce nom sert aussi à ' + autres.map(lieu).join(', ') : null },
+    { n: 'telephone', t: 'Téléphone (WhatsApp)', type: 'tel', v: prive.telephone || '' },
+    { n: 'date_entree', t: 'Date d’entrée', type: 'date', v: b.date_entree, requis: true },
+    { n: 'entree_approx', t: 'Date d’entrée approximative', type: 'case', v: b.entree_approx },
+    { n: 'loyer', t: 'Loyer par mois (F)', type: 'montant', v: b.loyer, requis: true },
+    { n: 'caution_prevue', t: 'Caution demandée (F)', type: 'montant', v: b.caution_prevue },
+    { n: 'date_sortie', t: 'Date de sortie (vide si en place)', type: 'date', v: b.date_sortie },
+    { n: 'note', t: 'Note', type: 'long', v: b.note },
+  ], 'Enregistrer la fiche', async (v) => {
+    const sortie = v.date_sortie || null;
+    if (sortie && sortie < v.date_entree) throw new Error('La date de sortie est avant la date d’entrée.');
+    const ecrire = async () => {
+      await api.modifier('baux', { id: b.id }, { date_entree: v.date_entree, entree_approx: v.entree_approx, loyer: v.loyer, caution_prevue: v.caution_prevue, date_sortie: sortie, note: v.note });
+      if (v.nom !== loc.nom) await api.modifier('locataires', { id: loc.id }, { nom: v.nom });
+      if (v.telephone !== (prive.telephone || '')) await api.enregistrer('locataires_prive', { locataire_id: loc.id, telephone: v.telephone }, 'locataire_id');
+      // plus de loyer dû après le départ
+      if (sortie && sortie !== b.date_sortie) for (const m of mois) {
+        if (cleMois(m.mois) > cleMois(sortie) && m.du > 0 && payeMois(m) === 0) await api.modifier('mois_loyer', { id: m.id }, { du: 0, note: 'Après le départ' });
+      }
+      await charger(['baux', 'locataires', 'locataires_prive', 'mois_loyer']); afficher(); annonce('Fiche enregistrée');
+    };
+    if (sortie && sortie !== b.date_sortie) confirmer('Noter le départ de ' + loc.nom + ' au ' + jour(sortie) + ' ? Réglez ensuite sa caution dans la partie « Caution ».', 'Noter le départ', ecrire);
+    else await ecrire();
+  });
+  return [
+    h('p', null, h('a', { href: '#/locataires', onclick: () => { choix_.imm = logement.immeuble_id; } }, '‹ Locataires')),
+    carte(titre(loc.nom, bouton('Encaisser', () => encaisser(b), 'plein')), h('p', { class: 'sous' }, lieu(b) + (parti(b) ? ' · parti en ' + moisTxt(b.date_sortie) : '') + (b.annule ? ' · fiche annulée' : '')),
+      h('div', { class: 'chiffres' }, chiffre('Dette', f(detteBail(b)), detteBail(b) ? 'rouge' : ''), chiffre('Caution gardée', f(soldeCaution(b))), chiffre('Loyer', f(b.loyer))),
+      detteBail(b) ? h('div', { class: 'actions' }, lienWa('Rappel de retard par WhatsApp', telDe(b), rappel(b))) : null),
+    carte(titre('Renseignements'), edition, h('div', { class: 'pieces' }, photo('recto', 'recto'), photo('verso', 'verso'))),
+    carte(titre('Caution', bouton('Ajouter un mouvement', () => mouvementCaution(b), 'petit plein')), tableauCaution(b)),
+    carte(titre('Paiements'), tableauPaiements(paiements.slice(0, 12)),
+      paiements.length > 12 ? h('details', null, h('summary', null, 'Paiements plus anciens (' + (paiements.length - 12) + ')'), tableauPaiements(paiements.slice(12))) : null),
+    carte(h('details', null, h('summary', null, 'Mois par mois (' + mois.length + ')'), tableau([['Mois'], ['Dû', 'd'], ['Payé', 'd'], ['Reste', 'd'], ['']], mois.map((m) => [moisTxt(m.mois), f(m.du), f(payeMois(m)),
+      m.efface ? pastille('Effacé', 'violet') : f(resteMois(m)), bouton('Ouvrir', () => ouvrirMois({ bail: b.id, mois: cleMois(m.mois) }), 'petit')])))),
+    !b.annule && !paiements.some((p) => !p.annule) && !(X.cautionsBail.get(b.id) || []).some((c) => !c.annule) ? h('p', null, bouton('Fiche créée par erreur : l’annuler', () => confirmer(
+      'Annuler la fiche de ' + loc.nom + ' ?', 'Annuler la fiche', async () => { await api.modifier('baux', { id: b.id }, { annule: true }); await charger(['baux']); location.hash = '#/locataires'; }, 'danger'), 'danger')) : null,
+  ];
+}
+
+// ----- Cautions
+const TYPES_CAUTION = [['depot', 'Caution reçue'], ['restitution', 'Rendue au locataire'], ['retenue_travaux', 'Retenue pour travaux'], ['retenue_loyer', 'Retenue pour loyers dus'], ['conservee', 'Conservée']];
+function mouvementCaution(b, c, apres) {
+  saisir('Caution · ' + nomDe(b), [
+    { n: 'type', t: 'Opération', type: 'liste', v: c ? c.type : 'depot', options: TYPES_CAUTION.filter((t) => t[0] !== 'retenue_loyer' || (c && c.type === 'retenue_loyer')) },
+    { n: 'montant', t: 'Montant (F)', type: 'montant', v: c ? c.montant : b.caution_prevue, requis: true },
+    { n: 'date', t: 'Date', type: 'date', v: c ? c.date : aujourdhui(), requis: true }, { n: 'note', t: 'Note', type: 'long', v: c ? c.note : '' },
+  ], 'Enregistrer', async (v) => {
+    if (!v.montant) throw new Error('Le montant doit être plus grand que 0.');
+    if (v.type !== 'depot' && v.montant > soldeCaution(b) + (c && c.type !== 'depot' ? c.montant : 0)) throw new Error('Il ne reste que ' + f(soldeCaution(b)) + ' F de caution.');
+    if (c) await api.modifier('mouvements_caution', { id: c.id }, v); else await api.ajouter('mouvements_caution', { bail_id: b.id, ...v });
+    await charger(['mouvements_caution']); afficher(); if (apres) apres();
+  });
+}
+function tableauCaution(b) {
+  const l = (X.cautionsBail.get(b.id) || []).slice().sort((x, y) => x.date.localeCompare(y.date));
+  return tableau([['Date'], ['Opération'], ['Montant', 'd'], ['Note'], ['']], l.map((c) => ({ genre: c.annule ? 'annule' : '', cases: [jour(c.date),
+    TYPES_CAUTION.find((t) => t[0] === c.type)[1] + (c.annule ? ' (annulé)' : ''), f(c.montant), c.note || '–',
+    c.annule ? '' : h('div', { class: 'actions' }, bouton('Modifier', () => mouvementCaution(b, c), 'petit'), bouton('Annuler', () => confirmer('Annuler ce mouvement de ' + f(c.montant) + ' F ?', 'Annuler le mouvement',
+      async () => { await api.modifier('mouvements_caution', { id: c.id }, { annule: true }); await charger(['mouvements_caution']); afficher(); }, 'danger'), 'petit danger'))] })), { vide: 'Aucune caution notée.' });
+}
+function pageCautions() {
+  const imm = choix_.imm;
+  const l = baux(imm).filter((b) => !parti(b) || soldeCaution(b) !== 0).sort((a, b) => X.logement.get(a.logement_id).ordre - X.logement.get(b.logement_id).ordre)
+    .filter((b) => X.logement.get(b.logement_id).usage === 'location');
+  return [ongletsImm(imm, allerImm), carte(titre('Cautions gardées : ' + f(somme(baux(imm), soldeCaution)) + ' F'),
+    tableau([['Logement'], ['Locataire'], ['Demandée', 'd'], ['Gardée', 'd'], ['Dette', 'd'], ['']], l.map((b) => {
+      const s = soldeCaution(b), p = b.caution_prevue;
+      return [h('strong', null, X.logement.get(b.logement_id).code), h('a', { href: '#/fiche/' + b.id }, nomDe(b) + (parti(b) ? ' (parti)' : '')),
+        p === null ? pastille('À saisir', 'jaune') : f(p), h('strong', null, f(s)), detteBail(b) ? h('span', { class: 'texte-rouge' }, f(detteBail(b))) : '–',
+        h('div', { class: 'actions' }, bouton(s ? 'Mouvement' : 'Saisir la caution', () => mouvementCaution(b), 'petit'))];
+    }), { pied: [['Total', '', f(somme(l, (b) => b.caution_prevue || 0)), f(somme(l, soldeCaution)), f(somme(l, detteBail)), '']] }),
+    h('p', { class: 'note' }, 'Touchez un nom pour voir le détail, corriger ou annuler un mouvement.'))];
+}
+
+// ----- Dépenses
+const CATEGORIES = [['gardien', 'Salaire gardien'], ['travaux', 'Travaux et réparations'], ['vidange', 'Vidange'], ['impots', 'Impôts'], ['eau_electricite', 'Eau et électricité'], ['autre', 'Autre']];
+function depense(imm, d) {
+  saisir(d ? 'Modifier la dépense' : 'Nouvelle dépense · ' + immeuble(imm).nom, [
+    { n: 'categorie', t: 'Catégorie', type: 'liste', v: d ? d.categorie : 'travaux', options: CATEGORIES },
+    { n: 'libelle', t: 'Détail', v: d ? d.libelle : '', requis: true },
+    { n: 'montant', t: 'Montant (F)', type: 'montant', v: d ? d.montant : '', requis: true },
+    { n: 'date', t: 'Date (décide de la situation)', type: 'date', v: d ? d.date : aujourdhui(), requis: true },
+    { n: 'logement_id', t: 'Logement', type: 'liste', v: d ? d.logement_id || '' : '', options: [['', 'Tout l’immeuble'], ...logementsDe(imm).map((l) => [l.id, l.code])] },
+    { n: 'debut', t: 'Période, du mois (gardien)', type: 'mois', v: d && d.periode_debut ? d.periode_debut.slice(0, 7) : '' },
+    { n: 'fin', t: 'Période, au mois', type: 'mois', v: d && d.periode_fin ? d.periode_fin.slice(0, 7) : '' },
+    { n: 'payee_par', t: 'Payée par', type: 'liste', v: d ? d.payee_par : 'agent', options: [['agent', 'Sidibé'], ['gerant', 'Moi']] },
+    { n: 'gros_travaux', t: 'Gros travaux, hors situation', type: 'case', v: d && d.gros_travaux },
+    { n: 'note', t: 'Note', type: 'long', v: d ? d.note : '' },
+    { n: 'photo', t: 'Photo de la facture', type: 'photo', accept: 'image/*,application/pdf' },
+  ], 'Enregistrer', async (v) => {
+    if (!v.montant) throw new Error('Le montant doit être plus grand que 0.');
+    if (v.debut && v.fin && v.fin < v.debut) throw new Error('Le mois de fin est avant le début.');
+    const l = { categorie: v.categorie, libelle: v.libelle, montant: v.montant, date: v.date, logement_id: v.logement_id || null,
+      periode_debut: v.debut ? v.debut + '-01' : null, periode_fin: v.fin ? v.fin + '-01' : null, payee_par: v.payee_par, gros_travaux: v.gros_travaux, note: v.note };
+    if (v.photo) l.justificatif = await envoyerPhoto('justificatifs', 'depenses', v.photo);
+    if (d) await api.modifier('depenses', { id: d.id }, l); else await api.ajouter('depenses', { immeuble_id: imm, ...l });
+    await charger(['depenses']); choix_.anDep = Number(v.date.slice(0, 4)); afficher();
+  });
+}
+const basculer = (table, x, nom) => () => confirmer((x.annule ? 'Rétablir ' : 'Annuler ') + nom + ' ?', x.annule ? 'Rétablir' : 'Annuler la ligne',
+  async () => { await api.modifier(table, { id: x.id }, { annule: !x.annule }); await charger([table]); afficher(); }, x.annule ? 'plein' : 'danger');
+function pageDepenses() {
+  const imm = choix_.imm, toutes = D.depenses.filter((d) => d.immeuble_id === imm);
+  const ans = annees(toutes.map((d) => d.date));
+  const y = ans.includes(choix_.anDep) ? choix_.anDep : ans[0];
+  const l = toutes.filter((d) => d.date.startsWith(String(y)));
+  const compte = l.filter((d) => !d.annule && !d.gros_travaux), gros = l.filter((d) => !d.annule && d.gros_travaux);
+  return [ongletsImm(imm, allerImm), carte(titre('Dépenses ' + y, liste(ans.map((a) => [a, a]), y, (v) => { choix_.anDep = Number(v); afficher(); }, 'Année'), bouton('Ajouter une dépense', () => depense(imm), 'plein')),
+    h('div', { class: 'chiffres' }, chiffre('Comptées dans les situations', f(somme(compte, (d) => d.montant))), chiffre('Gros travaux, à part', f(somme(gros, (d) => d.montant)))),
+    tableau([['Date'], ['Catégorie'], ['Détail'], ['Montant', 'd'], ['']], l.map((d) => ({ genre: d.annule ? 'annule' : '', cases: [jour(d.date), CATEGORIES.find((c) => c[0] === d.categorie)[1],
+      [h('strong', null, d.libelle), h('br'), h('small', null, [d.logement_id ? X.logement.get(d.logement_id).code : '', d.periode_debut ? 'Période : ' + moisTxt(d.periode_debut) + (d.periode_fin && d.periode_fin !== d.periode_debut ? ' à ' + moisTxt(d.periode_fin) : '') : '',
+        d.gros_travaux ? 'Gros travaux' : '', d.annule ? 'ANNULÉE' : '', d.note].filter(Boolean).join(' · '))], f(d.montant),
+      h('div', { class: 'actions' }, d.justificatif ? bouton('Facture', () => voirFichier('justificatifs', d.justificatif), 'petit') : null,
+        d.annule ? null : bouton('Modifier', () => depense(imm, d), 'petit'), bouton(d.annule ? 'Rétablir' : 'Annuler', basculer('depenses', d, 'cette dépense'), 'petit' + (d.annule ? '' : ' danger')))] })), { vide: 'Aucune dépense notée pour ' + y + '.' }))];
+}
+
+// ----- Banque et versements
+const TYPES_OP = [['versement', 'Versement au propriétaire'], ['depot', 'Autre dépôt'], ['retrait', 'Retrait de la banque'], ['depense', 'Dépense payée depuis la banque']];
+const MODES_OP = [['banque', 'Banque BSIC'], ['main', 'Main propre'], ['or', 'Remis à Ali (or)']];
+const libelleSituation = (s) => periodeTxt(cleMois(s.debut), cleMois(s.fin));
+function operation(imm, o) {
+  const commun = !imm;
+  saisir(o ? 'Modifier l’opération' : 'Nouvelle opération · ' + (commun ? 'Commun' : immeuble(imm).nom), [
+    { n: 'type', t: 'Opération', type: 'liste', v: o ? o.type : 'versement', options: TYPES_OP },
+    { n: 'mode', t: 'Mode (retraits et dépenses : toujours banque)', type: 'liste', v: o ? o.mode : 'banque', options: MODES_OP },
+    { n: 'montant', t: 'Montant (F)', type: 'montant', v: o ? o.montant : '', requis: true },
+    { n: 'date', t: 'Date', type: 'date', v: o ? o.date : aujourdhui(), requis: true },
+    commun ? { n: 'proprietaire_id', t: 'Propriétaire', type: 'liste', v: o ? o.proprietaire_id : D.proprietaires[0].id, options: D.proprietaires.map((p) => [p.id, p.nom]) }
+      : { n: 'situation_id', t: 'Situation concernée', type: 'liste', v: o ? o.situation_id || '' : '', options: [['', 'Aucune'], ...D.situations.filter((s) => s.immeuble_id === imm).sort((a, b) => b.debut.localeCompare(a.debut)).map((s) => [s.id, libelleSituation(s)])] },
+    { n: 'hors_situation', t: 'Dont hors situation, ex. caution (F)', type: 'montant', v: o ? o.hors_situation : 0 },
+    { n: 'motif', t: 'Motif', v: o ? o.motif : '' }, { n: 'note', t: 'Note', type: 'long', v: o ? o.note : '' },
+    { n: 'photo', t: 'Photo du reçu', type: 'photo', accept: 'image/*,application/pdf' },
+  ], 'Enregistrer', async (v) => {
+    if (!v.montant) throw new Error('Le montant doit être plus grand que 0.');
+    const entree = v.type === 'versement' || v.type === 'depot';
+    const l = { type: v.type, mode: entree ? v.mode : 'banque', montant: v.montant, date: v.date, motif: v.motif, note: v.note,
+      hors_situation: v.type === 'versement' ? v.hors_situation || 0 : 0, situation_id: v.type === 'versement' && v.situation_id ? v.situation_id : null };
+    if (l.hors_situation > l.montant) throw new Error('La part hors situation dépasse le montant.');
+    if (commun) l.proprietaire_id = v.proprietaire_id;
+    if (v.photo) l.justificatif = await envoyerPhoto('justificatifs', 'operations', v.photo);
+    if (o) await api.modifier('operations', { id: o.id }, l); else await api.ajouter('operations', { immeuble_id: imm || null, ...l });
+    await charger(['operations']); choix_.anBanque = 0; afficher();
+  });
+}
+function bilan(l) {
+  const s = (g) => somme(l.filter((o) => !o.annule && g(o)), (o) => o.montant);
+  const entre = (o) => o.type === 'versement' || o.type === 'depot';
+  const dep = s((o) => entre(o) && o.mode === 'banque'), ret = s((o) => o.type === 'retrait'), dpn = s((o) => o.type === 'depense');
+  return { dep, ret, dpn, solde: dep - ret - dpn, or: s((o) => entre(o) && o.mode === 'or'), main: s((o) => entre(o) && o.mode === 'main') };
+}
+function pageBanque() {
+  const id = choix_.banque;
+  const toutes = D.operations.filter((o) => (o.immeuble_id || 0) === id);
+  const ans = [...new Set(toutes.map((o) => Number(o.date.slice(0, 4))))].sort((a, b) => b - a);
+  const l = toutes.filter((o) => !choix_.anBanque || o.date.startsWith(String(choix_.anBanque))).sort((a, b) => b.date.localeCompare(a.date));
+  const b = bilan(l);
+  const lignesTous = [...D.immeubles.slice().sort((x, y) => x.id - y.id).map((i) => [i.nom, D.operations.filter((o) => o.immeuble_id === i.id)]), ['Commun', D.operations.filter((o) => !o.immeuble_id)]]
+    .map(([n, ops]) => { const x = bilan(ops); return [n, f(x.dep), f(x.ret + x.dpn), f(x.solde), f(x.or), f(x.main)]; });
+  const t = bilan(D.operations);
+  return [ongletsImm(id, (v) => { choix_.banque = v; choix_.anBanque = 0; afficher(); }, [[0, 'Commun']]),
+    carte(titre('Banque et versements', liste([[0, 'Toutes les années'], ...ans.map((a) => [a, a])], choix_.anBanque, (v) => { choix_.anBanque = Number(v); afficher(); }, 'Année'), bouton('Ajouter une opération', () => operation(id), 'plein')),
+      id ? h('p', { class: 'sous' }, 'Propriétaire : ' + proprio(immeuble(id).proprietaire_id).nom) : null,
+      h('div', { class: 'chiffres' }, chiffre('Entré en banque', f(b.dep), 'vert'), chiffre('Retiré', f(b.ret), b.ret ? 'rouge' : ''), chiffre('Dépensé depuis la banque', f(b.dpn)),
+        chiffre('Solde des lignes affichées', f(b.solde)), chiffre('Remis en or', f(b.or)), chiffre('Main propre', f(b.main))),
+      tableau([['Date'], ['Opération'], ['Mode'], ['Motif et note'], ['Montant', 'd'], ['']], l.map((o) => {
+        const s = o.situation_id && D.situations.find((x) => x.id === o.situation_id);
+        return { genre: o.annule ? 'annule' : '', cases: [jour(o.date), pastille(TYPES_OP.find((x) => x[0] === o.type)[1], { versement: 'vert', depot: 'cyan', retrait: 'rouge', depense: 'orange' }[o.type]),
+          MODES_OP.find((x) => x[0] === o.mode)[1], [h('strong', null, o.motif || '–'), h('br'), h('small', null, [s ? 'Situation ' + libelleSituation(s) : '', o.hors_situation ? 'dont ' + f(o.hors_situation) + ' hors situation' : '', o.annule ? 'ANNULÉE' : '', o.note].filter(Boolean).join(' · '))],
+          f(o.montant), h('div', { class: 'actions' }, o.justificatif ? bouton('Reçu', () => voirFichier('justificatifs', o.justificatif), 'petit') : null,
+            o.annule ? null : bouton('Modifier', () => operation(o.immeuble_id || 0, o), 'petit'), bouton(o.annule ? 'Rétablir' : 'Annuler', basculer('operations', o, 'cette opération'), 'petit' + (o.annule ? '' : ' danger')))] };
+      }), { vide: 'Aucune opération notée.' })),
+    carte(titre('Les trois immeubles réunis'), tableau([['Immeuble'], ['Entré en banque', 'd'], ['Sorti', 'd'], ['Solde', 'd'], ['Remis en or', 'd'], ['Main propre', 'd']], lignesTous,
+      { pied: [['Total', f(t.dep), f(t.ret + t.dpn), f(t.solde), f(t.or), f(t.main)]] }), h('p', { class: 'note' }, 'Calculé à partir des opérations saisies, pas du relevé officiel de la banque.'))];
+}
+// ---------- Situations
+const vueSituation = (s) => (s.statut === 'validee' && figee(s)) || calculer(s.immeuble_id, cleMois(s.debut), cleMois(s.fin));
+function nouvelleSituation(imm) {
+  const fins = D.situations.filter((s) => s.immeuble_id === imm).map((s) => cleMois(s.fin));
+  const a = fins.length ? Math.max(...fins) + 1 : cleMois(aujourdhui());
+  saisir('Nouvelle situation · ' + immeuble(imm).nom, [
+    { n: 'debut', t: 'Du mois de', type: 'mois', v: isoMois(a).slice(0, 7), requis: true },
+    { n: 'fin', t: 'Au mois de', type: 'mois', v: isoMois(Math.max(a, cleMois(aujourdhui()))).slice(0, 7), requis: true },
+  ], 'Créer', async (v) => {
+    const x = cleMois(v.debut + '-01'), y = cleMois(v.fin + '-01');
+    if (y < x) throw new Error('Le mois de fin est avant le début.');
+    if (y - x > 11) throw new Error('Une situation couvre 12 mois au maximum.');
+    if (Math.floor(x / 12) !== Math.floor(y / 12)) throw new Error('Une situation reste dans la même année.');
+    if (D.situations.some((s) => s.immeuble_id === imm && cleMois(s.debut) <= y && cleMois(s.fin) >= x)) throw new Error('Ces mois sont déjà dans une autre situation.');
+    const s = await api.ajouter('situations', { immeuble_id: imm, debut: v.debut + '-01', fin: v.fin + '-01' });
+    await charger(['situations']); location.hash = '#/situation/' + s.id;
+  });
+}
+function pageSituations() {
+  const imm = choix_.imm;
+  const l = D.situations.filter((s) => s.immeuble_id === imm).sort((a, b) => b.debut.localeCompare(a.debut));
+  return [ongletsImm(imm, allerImm), carte(titre('Situations', h('a', { class: 'btn', href: '#/periode' }, 'Voir par mois, trimestre ou année'), bouton('Nouvelle situation', () => nouvelleSituation(imm), 'plein')),
+    tableau([['Période'], ['État'], ['Encaissé', 'd'], ['Commission', 'd'], ['Dépenses', 'd'], ['Net', 'd'], ['Versé', 'd'], ['']], l.map((s) => {
+      const v = vueSituation(s), verse = somme(versementsDe(s), (o) => o.montant - o.hors_situation);
+      return [h('a', { href: '#/situation/' + s.id }, h('strong', null, libelleSituation(s))), s.statut === 'validee' ? pastille('Validée', 'vert') : pastille('À valider', 'jaune'),
+        f(v.total), f(v.commission), f(v.dep), h('strong', null, f(v.net)), verse ? f(verse) : '–', h('a', { class: 'btn petit', href: '#/situation/' + s.id }, 'Ouvrir')];
+    }), { vide: 'Aucune situation.' }))];
+}
+function comptes(v) {
+  const ligne = (n, m, genre) => h('div', { class: 'ligne ' + (genre || '') }, h('span', null, n), h('strong', null, m));
+  return h('div', { class: 'comptes' },
+    ligne('Total encaissé', f(v.total) + ' F'),
+    v.anciennes.map((x) => ligne('dont dette payée (ancien fichier) : ' + x.libelle, f(x.montant), 'detail')),
+    ligne('Frais d’agence ' + (parametre('commission_pourcent') || 5) + ' % (commission de Sidibé)', '- ' + f(v.commission)),
+    v.depenses.map((x) => ligne(x.libelle, '- ' + f(x.montant), 'detail')),
+    ligne('Total des dépenses', '- ' + f(v.dep)),
+    ligne('Net à verser au propriétaire', f(v.net) + ' F', 'net'));
+}
+function enTete(imm, periode) {
+  return h('div', { class: 'entete-impression' }, h('h2', null, parametre('nom_societe')),
+    h('p', null, 'Situation · ' + immeuble(imm).nom + ' · ' + periode + ' · Propriétaire : ' + proprio(immeuble(imm).proprietaire_id).nom));
+}
+function pageSituation(id) {
+  const s = D.situations.find((x) => x.id === id);
+  if (!s) return [carte(h('p', null, 'Situation introuvable.'))];
+  const imm = s.immeuble_id, v = vueSituation(s), validee = s.statut === 'validee', periode = libelleSituation(s);
+  const vers = versementsDe(s), verse = somme(vers, (o) => o.montant - o.hors_situation), reste = v.net - verse;
+  const obs = D.observations.filter((o) => o.situation_id === s.id);
+  const maj = async (valeurs) => { await api.modifier('situations', { id: s.id }, valeurs); await charger(['situations']); afficher(); };
+  const valider = () => confirmer('Valider la situation ' + periode + ' ? Les chiffres seront figés et Sidibé ne pourra plus modifier cette période. ' +
+    (vers.length ? '' : 'Attention : aucun versement n’y est encore rattaché. ') + 'Vérifiez que toutes les dépenses sont saisies.', 'Valider la situation', async () => {
+    await charger();
+    const c = calculer(imm, cleMois(s.debut), cleMois(s.fin));
+    const vue = { ...c, lignes: c.lignes.map((l) => ({ ...l, cases: l.cases.map(({ k, p, d, tard, mois }) => ({ k, p, d, tard, mois })) })) };
+    await maj({ statut: 'validee', validee_le: new Date().toISOString(), total: c.total, commission: c.commission, depenses: c.dep, net: c.net, detail: { format: 2, anciennes: c.anciennes, vue } });
+  });
+  const message = ['*' + parametre('nom_societe') + '*', 'Situation ' + immeuble(imm).nom + ' · ' + periode + (validee ? '' : ' (non validée)'), '',
+    'Total encaissé : ' + f(v.total) + ' F', 'Frais d’agence 5 % : ' + f(v.commission) + ' F', 'Dépenses : ' + f(v.dep) + ' F', ...v.depenses.map((x) => '• ' + x.libelle + ' : ' + f(x.montant)),
+    '*Net : ' + f(v.net) + ' F*', 'Versé : ' + f(verse) + ' F', reste >= 0 ? 'Reste à verser : ' + f(reste) + ' F' : 'Versé en plus : ' + f(-reste) + ' F',
+    ...obs.filter((o) => o.valide).map((o) => 'Note : ' + o.texte)].join('\n');
+  const numero = proprio(immeuble(imm).proprietaire_id).telephone;
+  return [
+    h('p', { class: 'ecran' }, h('a', { href: '#/situations', onclick: () => { choix_.imm = imm; } }, '‹ Situations')),
+    h('div', { class: 'titre ecran' }, h('div', null, validee ? pastille('Validée', 'vert') : pastille('À valider', 'jaune')), h('div', { class: 'actions' },
+      bouton('Imprimer', () => window.print()), lienWa('Envoyer au propriétaire', numero, message), lienWa('Envoyer à Sidibé', parametre('whatsapp_agent'), message),
+      validee ? bouton('Rouvrir', () => confirmer('Rouvrir cette situation ? Les chiffres seront recalculés à partir des saisies.', 'Rouvrir', () => maj({ statut: 'brouillon', validee_le: null, total: null, commission: null, depenses: null, net: null }))) : bouton('Valider', valider, 'plein'),
+      !validee && !s.detail && !vers.length && !obs.length ? bouton('Supprimer', () => confirmer('Supprimer cette situation vide ?', 'Supprimer', async () => { await api.supprimer('situations', { id: s.id }); await charger(['situations']); location.hash = '#/situations'; }, 'danger'), 'danger') : null)),
+    carte(enTete(imm, periode), grille(v), legende(), comptes(v)),
+    carte(titre('Versements', h('a', { class: 'btn petit ecran', href: '#/banque', onclick: () => { choix_.banque = imm; } }, 'Ajouter dans « Banque »')),
+      tableau([['Date'], ['Mode'], ['Motif'], ['Compté', 'd']], vers.map((o) => [jour(o.date), MODES_OP.find((x) => x[0] === o.mode)[1], o.motif + (o.hors_situation ? ' (dont ' + f(o.hors_situation) + ' hors situation)' : ''), f(o.montant - o.hors_situation)]), { vide: 'Aucun versement rattaché.' }),
+      h('div', { class: 'comptes' }, h('div', { class: 'ligne net' }, h('span', null, reste >= 0 ? 'Reste à verser' : 'Versé en plus'), h('strong', null, f(Math.abs(reste)) + ' F'))),
+      h('p', null, 'Commission de Sidibé : ' + (s.commission_payee_le ? 'payée (' + jour(s.commission_payee_le) + ')' : 'pas encore payée') + ' '),
+      h('div', { class: 'actions ecran' }, bouton(s.commission_payee_le ? 'Corriger la date de paiement' : 'Noter la commission payée', () => saisir('Commission de Sidibé', [
+        { n: 'date', t: 'Payée le (vide si pas payée)', type: 'date', v: s.commission_payee_le || aujourdhui() }], 'Enregistrer', (x) => maj({ commission_payee_le: x.date || null })), 'petit'))),
+    carte(titre('Observations', bouton('Ajouter', () => observation(imm, s.id), 'petit ecran')),
+      tableau([['Observation'], ['État'], ['']], obs.map((o) => ({ genre: o.valide ? '' : 'ecran', cases: [o.texte, o.valide ? pastille('Validée', 'vert') : pastille('À valider', 'jaune'),
+        h('div', { class: 'actions ecran' }, bouton('Modifier', () => observation(imm, s.id, o), 'petit'), bouton(o.valide ? 'Retirer la validation' : 'Valider', () => essayer(async () => { await api.modifier('observations', { id: o.id }, { valide: !o.valide }); await charger(['observations']); afficher(); }), 'petit'),
+          bouton('Supprimer', () => confirmer('Supprimer cette observation ?', 'Supprimer', async () => { await api.supprimer('observations', { id: o.id }); await charger(['observations']); afficher(); }, 'danger'), 'petit danger'))] })), { vide: 'Aucune observation.' })),
+  ];
+}
+function observation(imm, situation, o) {
+  saisir('Observation', [{ n: 'texte', t: 'Texte', type: 'long', v: o ? o.texte : '', requis: true }], 'Enregistrer', async (v) => {
+    if (o) await api.modifier('observations', { id: o.id }, { texte: v.texte }); else await api.ajouter('observations', { immeuble_id: imm, situation_id: situation, texte: v.texte });
+    await charger(['observations']); afficher();
+  });
+}
+
+// mois, trimestre ou année, par immeuble ou par propriétaire
+const periodeChoisie = { qui: 'i1', annee: new Date().getFullYear(), quand: 'a' };
+function pagePeriode() {
+  const p = periodeChoisie;
+  const ans = annees(D.mois_loyer.map((m) => m.mois));
+  const options = [['a', 'Toute l’année'], ['t0', 'Janvier à mars'], ['t3', 'Avril à juin'], ['t6', 'Juillet à septembre'], ['t9', 'Octobre à décembre'], ...MOIS_L.map((m, i) => ['m' + i, m])];
+  const debut = p.quand === 'a' ? 0 : Number(p.quand.slice(1)), longueur = p.quand === 'a' ? 12 : p.quand[0] === 't' ? 3 : 1;
+  const a = p.annee * 12 + debut, z = a + longueur - 1;
+  const qui = [...D.immeubles.slice().sort((x, y) => x.id - y.id).map((i) => ['i' + i.id, i.nom]), ...D.proprietaires.map((x) => ['p' + x.id, 'Propriétaire : ' + x.nom])];
+  const regle = (k) => (v) => { p[k] = k === 'annee' ? Number(v) : v; afficher(); };
+  const barre = h('div', { class: 'titre ecran' }, h('div', { class: 'actions' }, liste(qui, p.qui, regle('qui'), 'Immeuble ou propriétaire'), liste(ans.map((x) => [x, x]), p.annee, regle('annee'), 'Année'), liste(options, p.quand, regle('quand'), 'Période')),
+    bouton('Imprimer', () => window.print(), 'plein'));
+  const tete = [h('p', { class: 'ecran' }, h('a', { href: '#/situations' }, '‹ Situations')), barre];
+  const note = h('p', { class: 'note' }, 'Calculé aujourd’hui à partir des saisies. La situation validée fait foi.');
+  if (p.qui[0] === 'i') {
+    const imm = Number(p.qui.slice(1)), v = calculer(imm, a, z);
+    return [...tete, carte(enTete(imm, periodeTxt(a, z)), grille(v), legende(), comptes(v), note)];
+  }
+  const owner = p.qui.slice(1), blocs = D.immeubles.filter((i) => i.proprietaire_id === owner).map((i) => [i.nom, calculer(i.id, a, z)]);
+  const t = (k) => f(somme(blocs, ([, v]) => v[k]));
+  return [...tete, carte(h('div', { class: 'entete-impression' }, h('h2', null, parametre('nom_societe')), h('p', null, 'Récapitulatif · ' + proprio(owner).nom + ' · ' + periodeTxt(a, z))),
+    tableau([['Immeuble'], ['Encaissé', 'd'], ['Commission', 'd'], ['Dépenses', 'd'], ['Net', 'd']], blocs.map(([n, v]) => [n, f(v.total), f(v.commission), f(v.dep), f(v.net)]),
+      { vide: 'Aucun immeuble.', pied: [['Total', t('total'), t('commission'), t('dep'), t('net')]] }), note)];
+}
+
+// ---------- Réglages
+const NOMS_TABLES = { baux: 'Fiche locataire', locataires: 'Nom', locataires_prive: 'Téléphone ou pièce', mois_loyer: 'Loyer dû', paiements: 'Paiement', affectations: 'Répartition', mouvements_caution: 'Caution',
+  depenses: 'Dépense', situations: 'Situation', operations: 'Banque', observations: 'Observation', parametres: 'Réglage', proprietaires: 'Propriétaire', logements: 'Logement', remises: 'Remise', profils: 'Compte', immeubles: 'Immeuble' };
+function pageReglages() {
+  const journal = h('div', null, bouton('Afficher les 100 dernières modifications', () => essayer(async () => {
+    const l = await api.derniers('journal', 100);
+    const resume = (j) => {
+      const x = j.apres || j.avant || {};
+      const change = j.action === 'UPDATE' ? Object.keys(j.apres).filter((k) => k !== 'detail' && JSON.stringify(j.apres[k]) !== JSON.stringify(j.avant[k])).map((k) => k + ' : ' + j.avant[k] + ' → ' + j.apres[k]).join(', ') : '';
+      return change || [x.nom, x.libelle, x.texte, x.motif, x.montant && f(x.montant) + ' F', x.du !== undefined && 'dû ' + f(x.du)].filter(Boolean).join(' · ');
+    };
+    journal.replaceChildren(tableau([['Quand'], ['Qui'], ['Quoi'], ['Détail']], l.map((j) => [new Date(j.le).toLocaleString('fr-FR'), j.par === api.utilisateur().id ? 'Moi' : j.par ? 'Autre compte' : 'Script',
+      ({ INSERT: 'Ajout', UPDATE: 'Modification', DELETE: 'Suppression' })[j.action] + ' · ' + (NOMS_TABLES[j.table_nom] || j.table_nom), resume(j)]), { vide: 'Aucune modification pour le moment.' }));
+  })));
+  const numeros = formulaire([
+    { n: 'whatsapp_gerant', t: 'Mon numéro WhatsApp', type: 'tel', v: parametre('whatsapp_gerant') }, { n: 'whatsapp_agent', t: 'Numéro WhatsApp de Sidibé', type: 'tel', v: parametre('whatsapp_agent') },
+  ], 'Enregistrer les numéros', async (v) => { for (const [cle, valeur] of Object.entries(v)) await api.modifier('parametres', { cle }, { valeur }); await charger(['parametres']); annonce('Numéros enregistrés'); });
+  return [
+    carte(titre('Numéros WhatsApp'), numeros),
+    carte(titre('Propriétaires'), tableau([['Nom'], ['Téléphone'], ['Immeubles'], ['']], D.proprietaires.map((p) => [p.nom, p.telephone || '–', D.immeubles.filter((i) => i.proprietaire_id === p.id).map((i) => i.nom).join(', '),
+      bouton('Modifier', () => saisir('Propriétaire', [{ n: 'nom', t: 'Nom', v: p.nom, requis: true }, { n: 'telephone', t: 'Téléphone (WhatsApp)', type: 'tel', v: p.telephone || '' }], 'Enregistrer',
+        async (v) => { await api.modifier('proprietaires', { id: p.id }, v); await charger(['proprietaires']); afficher(); }), 'petit')]))),
+    carte(titre('Sauvegarde', bouton('Sauvegarder mes données', () => essayer(sauvegarde), 'plein')), h('p', null, 'Télécharge un fichier avec toutes vos données. Gardez-le hors de cet appareil (e-mail, clé, Drive). Les photos sont comprises. Ce fichier contient des informations privées.')),
+    carte(titre('Mon compte', bouton('Changer mon mot de passe', () => saisir('Nouveau mot de passe', [{ n: 'a', t: 'Nouveau mot de passe', type: 'motdepasse', requis: true }, { n: 'b', t: 'Le même, une 2e fois', type: 'motdepasse', requis: true }], 'Changer',
+      async (v) => { if (v.a.length < 8) throw new Error('8 caractères au minimum.'); if (v.a !== v.b) throw new Error('Les deux saisies sont différentes.'); await api.motDePasse(v.a); })), bouton('Me déconnecter', async () => { await api.deconnexion(); location.hash = ''; location.reload(); }, 'danger')),
+      h('p', null, api.utilisateur().email)),
+    carte(titre('Historique des modifications'), journal),
+  ];
+}
+// ---------- Démarrage et navigation
+const MENU = [['', 'Accueil'], ['loyers', 'Loyers'], ['locataires', 'Locataires'], ['cautions', 'Cautions'], ['depenses', 'Dépenses'], ['banque', 'Banque'], ['situations', 'Situations'], ['reglages', 'Réglages']];
+const PAGES = { '': pageAccueil, loyers: pageLoyers, locataires: pageLocataires, fiche: pageFiche, cautions: pageCautions, depenses: pageDepenses, banque: pageBanque, situations: pageSituations, situation: pageSituation, periode: pagePeriode, reglages: pageReglages };
+let pret = false, derniereAdresse = null;
+const racine = () => document.getElementById('app');
+
+function afficher() {
+  if (!pret) return;
+  const [nom = '', arg] = location.hash.replace(/^#\/?/, '').split('/');
+  const page = PAGES[nom] || pageAccueil;
+  const section = { fiche: 'locataires', situation: 'situations', periode: 'situations' }[nom] || nom;
+  const memeAdresse = derniereAdresse === location.hash, haut = window.scrollY;
+  const defiles = memeAdresse ? [...document.querySelectorAll('main .defile')].map((x) => x.scrollLeft) : [];
+  derniereAdresse = location.hash;
+  racine().replaceChildren(
+    h('header', null, h('div', { class: 'marque' }, h('span', null, 'Gestion Immobilière'), h('strong', null, 'Dioumanéra et Fils')),
+      bouton('Actualiser', () => essayer(async () => { await charger(); afficher(); annonce('Données à jour'); }), 'petit clair')),
+    h('nav', null, MENU.map(([k, t]) => h('a', { href: '#/' + k, class: section === k ? 'actif' : '', 'aria-current': section === k ? 'page' : null }, t))),
+    h('main', null, page(arg).flat().filter(Boolean)));
+  const actif = document.querySelector('nav a.actif');
+  if (actif) actif.parentElement.scrollLeft = actif.offsetLeft - 20;
+  document.querySelectorAll('main .defile').forEach((x, i) => { if (defiles[i]) x.scrollLeft = defiles[i]; });
+  window.scrollTo(0, memeAdresse ? haut : 0);
+}
+
+function ecranConnexion(message) {
+  pret = false;
+  racine().replaceChildren(h('main', { class: 'connexion' }, carte(h('h1', null, 'Gestion Immobilière Dioumanéra et Fils'), message ? h('p', { class: 'erreur' }, message) : null,
+    formulaireConnexion())));
+}
+function formulaireConnexion() {
+  const email = h('input', { type: 'email', autocomplete: 'username', required: true });
+  const passe = h('input', { type: 'password', autocomplete: 'current-password', required: true });
+  const erreur = h('div', { class: 'erreur', role: 'alert', hidden: true });
+  const ok = h('button', { type: 'submit', class: 'btn plein' }, 'Se connecter');
+  return h('form', { onsubmit: async (e) => {
+    e.preventDefault(); erreur.hidden = true; ok.disabled = true;
+    try { await api.connexion(email.value.trim(), passe.value); await demarrer(); }
+    catch (x) { erreur.textContent = x.message; erreur.hidden = false; ok.disabled = false; }
+  } }, h('div', { class: 'champs' }, h('label', null, h('span', null, 'Adresse e-mail'), email), h('label', null, h('span', null, 'Mot de passe'), passe)), erreur, ok);
+}
+
+async function demarrer() {
+  if (!api.utilisateur()) return ecranConnexion();
+  racine().replaceChildren(h('p', { class: 'attente', role: 'status' }, 'Chargement de vos données…'));
+  try {
+    const [profil] = await api.tout('profils', 'user_id').then((l) => l.filter((p) => p.user_id === api.utilisateur().id));
+    if (!profil || !profil.actif || profil.role !== 'gerant') {
+      await api.deconnexion();
+      return ecranConnexion(profil ? 'Votre espace n’est pas encore prêt. Cette première version est réservée au gérant.' : 'Ce compte n’a pas encore d’accès.');
+    }
+    await charger();
+    pret = true; afficher();
+  } catch (e) {
+    racine().replaceChildren(h('main', { class: 'connexion' }, carte(h('p', { class: 'erreur' }, e.message), h('div', { class: 'actions' }, bouton('Réessayer', demarrer, 'plein'),
+      bouton('Me déconnecter', async () => { await api.deconnexion(); ecranConnexion(); })))));
+  }
+}
+window.addEventListener('hashchange', () => { document.querySelectorAll('dialog').forEach(fermer); afficher(); });
+// au retour sur l'application, on relit les données (saisies faites ailleurs)
+let luLe = Date.now();
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && pret && Date.now() - luLe > 120000 && !document.querySelector('dialog')) { luLe = Date.now(); charger().then(afficher).catch(() => {}); }
+});
+demarrer();
+})();
+</script>
+</body>
+</html>
