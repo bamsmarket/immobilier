@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-eCQ3UaClqXz0rtz6iqZA3E0vWKteJgZph/ZyChduyhc='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://rxwbfciljrholydsikfq.supabase.co">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-s9MnlUQ176reVP7rEibGpvvipNHkkPQy3ROIyM1Ns/o='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://rxwbfciljrholydsikfq.supabase.co">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -114,7 +114,7 @@ summary { cursor: pointer; font-weight: 700; min-height: 32px; }
 details[open] summary { margin-bottom: 10px; }
 .connexion { max-width: 460px; padding-top: 48px; }
 .attente { text-align: center; padding: 80px 20px; font-weight: 700; color: var(--vert); }
-.entete-impression { display: none; }
+.entete-impression, .impression { display: none; }
 .recu-image img { display: block; width: 100%; height: auto; border: 1px solid #DCE4E1; border-radius: 8px; }
 main.etroit { max-width: 620px; }
 h3 { font-size: 17px; margin: 6px 0 0; color: var(--vert); }
@@ -130,6 +130,14 @@ h3 { font-size: 17px; margin: 6px 0 0; color: var(--vert); }
 .personne.barre > span:first-child { text-decoration: line-through; color: #6B7773; }
 .periode { display: flex; flex-direction: column; gap: 4px; padding: 10px 0; border-top: 2px solid var(--trait); }
 tr.eteint td { color: #6B7773; background: #ECEEED; }
+.annee { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.annee strong { font-size: 20px; }
+.choix-mois { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.choix-mois button { min-height: 52px; border-radius: 10px; border: 2px solid var(--vert); background: #fff; color: var(--vert); font: inherit; font-weight: 700; cursor: pointer; }
+.choix-mois button.choisi { background: var(--vert); color: #fff; }
+.choix-mois button:disabled { border-color: #C5CDCA; background: #ECEEED; color: #6B7773; cursor: default; }
+.choix-mois button.choisi:disabled { border-color: #B00000; }
+tr.mois td { background: #E3EDE9; border-top: 2px solid var(--vert); }
 @media (max-width: 600px) {
   main { padding: 10px 10px 60px; }
   .carte { padding: 12px; }
@@ -142,6 +150,7 @@ tr.eteint td { color: #6B7773; background: #ECEEED; }
   main { padding: 0; gap: 8px; max-width: none; }
   .carte { padding: 0; }
   .entete-impression { display: block; }
+  .impression { display: inline; }
   .defile { overflow: visible; }
   .grille table { font-size: 9px; }
   .grille td.m { min-width: 0; }
@@ -569,6 +578,44 @@ function figee(s) {
   return { a, z, lignes, anciennes: anciennesDe(s), depenses: d.lignes.filter((x) => x.type === 'dep').map((x) => ({ date: dates(x.mois), libelle: x.libelle, montant: x.montant })),
     total: s.total, commission: s.commission, dep: s.depenses, net: s.net };
 }
+// copie d'une vue à figer : les cases gardent seulement ce qui s'affiche
+const copieVue = (c) => ({ ...c, lignes: c.lignes.map((l) => ({ ...l, cases: l.cases.map(({ k, p, d, tard, mois }) => ({ k, p, d, tard, mois })) })) });
+const clesEntre = (a, z) => Array.from({ length: z - a + 1 }, (_, i) => a + i);
+// la commission de la période est répartie sur les mois : leur somme redonne exactement le total
+function repartir(mois, commission) {
+  const total = somme(mois, (v) => v.total);
+  let cumul = 0, deja = 0;
+  return mois.map((v, i) => {
+    cumul += v.total;
+    const jusqua = i === mois.length - 1 ? commission : total ? Math.floor(commission * cumul / total) : 0;
+    const part = jusqua - deja;
+    deja = jusqua;
+    return { ...v, commission: part, net: v.total - part - v.dep };
+  });
+}
+const moisCalcules = (imm, a, z) => clesEntre(a, z).map((k) => calculer(imm, k, k));
+// un mois découpé dans une situation reprise des fichiers Excel
+function trancheAncienne(s, vue, k) {
+  const i = k - vue.a;
+  const lignes = vue.lignes.map((l, n) => {
+    const c = l.cases[i], arrieres = (s.detail.lots[n].recupere || {})[(k % 12) + 1] || 0;
+    return { ...l, cases: [c], loyers: c.p, arrieres, avances: 0, total: c.p + arrieres };
+  });
+  const anciennes = vue.anciennes.filter((x) => cleMois(x.mois) === k), depenses = vue.depenses.filter((x) => cleMois(x.date) === k);
+  return { a: k, z: k, lignes, anciennes, depenses, total: somme(lignes, (l) => l.total) + somme(anciennes, (x) => x.montant), dep: somme(depenses, (d) => d.montant) };
+}
+// situation mois par mois ; « ecart » : le détail recalculé ne redonne pas les chiffres validés
+function moisSituation(s, vue) {
+  const imm = s.immeuble_id, a = cleMois(s.debut), z = cleMois(s.fin);
+  const fige = s.statut === 'validee' && s.detail;
+  let mois;
+  if (!fige) mois = moisCalcules(imm, a, z);
+  else if (s.detail.format === 2) mois = s.detail.vue.mois || moisCalcules(imm, a, z);
+  else mois = clesEntre(a, z).map((k) => trancheAncienne(s, vue, k));
+  const total = somme(mois, (v) => v.total), ecart = total !== vue.total || somme(mois, (v) => v.dep) !== vue.dep;
+  const commission = ecart ? Math.floor(total * Number(parametre('commission_pourcent') || 5) / 100) : vue.commission;
+  return { mois: repartir(mois, commission), ecart };
+}
 const versementsDe = (s) => D.operations.filter((o) => !o.annule && o.type === 'versement' && o.situation_id === s.id);
 const periodeTxt = (a, z) => {
   if (a === z) return MOIS_L[a % 12] + ' ' + Math.floor(a / 12);
@@ -626,7 +673,7 @@ function grille(vue, { auClic, argent = true } = {}) {
   const mois = [];
   for (let k = vue.a; k <= vue.z; k++) mois.push(k);
   const avecArr = argent && vue.lignes.some((l) => l.arrieres), avecAv = argent && vue.lignes.some((l) => l.avances);
-  const cols = [['Logement'], ['Locataire'], ['Loyer', 'd'], ...mois.map((k) => [MOIS_C[k % 12], 'm'])];
+  const cols = [['Logement'], ['Locataire'], ['Loyer', 'd'], ...mois.map((k) => [MOIS_C[k % 12] + (Math.floor(vue.a / 12) === Math.floor(vue.z / 12) ? '' : ' ' + String(Math.floor(k / 12)).slice(2)), 'm'])];
   if (avecArr) cols.push(['Arriérés reçus', 'd']);
   if (avecAv) cols.push(['Avances', 'd']);
   if (argent) cols.push(['Total reçu', 'd']);
@@ -1344,6 +1391,11 @@ function depense(imm, d) {
     if (v.photo) l.justificatif = await envoyerPhoto('justificatifs', 'depenses', v.photo);
     if (d) await api.modifier('depenses', { id: d.id }, l); else await api.ajouter('depenses', { immeuble_id: imm, ...l });
     await charger(['depenses']); choix_.anDep = Number(v.date.slice(0, 4)); afficher();
+    // une situation validée est figée : la saisie n'y comptera qu'après réouverture
+    const s = [v.date, d && d.date].filter(Boolean).map((x) => situationDuMois(imm, cleMois(x))).find((x) => x && x.statut === 'validee');
+    if (s && MOI.role === 'gerant' && !(v.gros_travaux && (!d || d.gros_travaux))) setTimeout(() => fenetre('Mois déjà validé', (w) => [
+      h('p', null, 'La dépense est enregistrée, mais la situation ' + libelleSituation(s) + ' est validée : ses chiffres ne changent pas tant que vous ne la rouvrez pas.'),
+      h('a', { class: 'btn plein', href: '#/situation/' + s.id, onclick: () => fermer(w) }, 'Ouvrir la situation')]));
   });
 }
 const basculer = (table, x, nom) => () => confirmer((x.annule ? 'Rétablir ' : 'Annuler ') + nom + ' ?', x.annule ? 'Rétablir' : 'Annuler la ligne',
@@ -1352,15 +1404,21 @@ function pageDepenses() {
   const imm = choix_.imm, toutes = D.depenses.filter((d) => d.immeuble_id === imm);
   const ans = annees(toutes.map((d) => d.date));
   const y = ans.includes(choix_.anDep) ? choix_.anDep : ans[0];
-  const l = toutes.filter((d) => d.date.startsWith(String(y)));
+  const l = toutes.filter((d) => d.date.startsWith(String(y))).sort((a, b) => b.date.localeCompare(a.date));
   const compte = l.filter((d) => !d.annule && !d.gros_travaux), gros = l.filter((d) => !d.annule && d.gros_travaux);
   return [ongletsImm(imm, allerImm), carte(titre('Dépenses ' + y, liste(ans.map((a) => [a, a]), y, (v) => { choix_.anDep = Number(v); afficher(); }, 'Année'), lecture() ? null : bouton('Ajouter une dépense', () => depense(imm), 'plein')),
     h('div', { class: 'chiffres' }, chiffre('Comptées dans les situations', f(somme(compte, (d) => d.montant))), chiffre('Gros travaux, à part', f(somme(gros, (d) => d.montant)))),
-    tableau([['Date'], ['Catégorie'], ['Détail'], ['Montant', 'd'], ['']], l.map((d) => ({ genre: d.annule ? 'annule' : '', cases: [jour(d.date), CATEGORIES.find((c) => c[0] === d.categorie)[1],
+    h('p', { class: 'note' }, 'Chaque dépense compte dans le mois de sa date.'),
+    tableau([['Date'], ['Catégorie'], ['Détail'], ['Montant', 'd'], ['']], [...new Set(l.map((d) => cleMois(d.date)))].flatMap((k) => {
+      const duMois = l.filter((d) => cleMois(d.date) === k), s = situationDuMois(imm, k);
+      return [{ genre: 'mois', cases: [h('strong', null, nomMois(k)), '', s ? h('a', { href: '#/situation/' + s.id, onclick: () => { choix_.moisSit = { id: s.id, k }; } },
+        'Situation ' + libelleSituation(s) + (s.statut === 'validee' ? ' (validée)' : ' (à valider)')) : 'Pas encore de situation',
+        h('strong', null, f(somme(duMois.filter((d) => !d.annule && !d.gros_travaux), (d) => d.montant))), ''] }, ...duMois.map((d) => ({ genre: d.annule ? 'annule' : '', cases: [jour(d.date), CATEGORIES.find((c) => c[0] === d.categorie)[1],
       [h('strong', null, d.libelle), h('br'), h('small', null, [d.logement_id ? X.logement.get(d.logement_id).code : '', d.periode_debut ? 'Période : ' + moisTxt(d.periode_debut) + (d.periode_fin && d.periode_fin !== d.periode_debut ? ' à ' + moisTxt(d.periode_fin) : '') : '',
         d.gros_travaux ? 'Gros travaux' : '', d.annule ? 'ANNULÉE' : '', d.note].filter(Boolean).join(' · '))], f(d.montant),
       lecture() ? '' : h('div', { class: 'actions' }, d.justificatif ? bouton('Facture', () => voirFichier('justificatifs', d.justificatif), 'petit') : null,
-        d.annule ? null : bouton('Modifier', () => depense(imm, d), 'petit'), bouton(d.annule ? 'Rétablir' : 'Annuler', basculer('depenses', d, 'cette dépense'), 'petit' + (d.annule ? '' : ' danger')))] })), { vide: 'Aucune dépense notée pour ' + y + '.' }))];
+        d.annule ? null : bouton('Modifier', () => depense(imm, d), 'petit'), bouton(d.annule ? 'Rétablir' : 'Annuler', basculer('depenses', d, 'cette dépense'), 'petit' + (d.annule ? '' : ' danger')))] }))];
+    }), { vide: 'Aucune dépense notée pour ' + y + '.' }))];
 }
 
 // ----- Banque et versements
@@ -1424,20 +1482,61 @@ function pageBanque() {
 }
 // ---------- Situations
 const vueSituation = (s) => (s.statut === 'validee' && figee(s)) || calculer(s.immeuble_id, cleMois(s.debut), cleMois(s.fin));
+const situationDuMois = (imm, k, sauf) => D.situations.find((s) => s.immeuble_id === imm && s.id !== sauf && cleMois(s.debut) <= k && cleMois(s.fin) >= k);
+const nomMois = (k) => periodeTxt(k, k).replace(/^./, (c) => c.toUpperCase());
+// tableau « mois par mois » avec le total global ; « ouvrir » rend les mois touchables
+function tableauMois(mois, ouvrir) {
+  const t = (c) => f(somme(mois, (v) => v[c]));
+  return tableau([['Mois'], ['Encaissé', 'd'], ['Commission', 'd'], ['Dépenses', 'd'], ['Net', 'd']],
+    mois.map((v) => [ouvrir ? [bouton(nomMois(v.a), () => ouvrir(v.a), 'petit'), h('span', { class: 'impression' }, nomMois(v.a))] : nomMois(v.a), f(v.total), f(v.commission), f(v.dep), h('strong', null, f(v.net))]),
+    { pied: [['Total global', t('total'), t('commission'), t('dep'), t('net')]] });
+}
+// choix des mois d'une situation : on touche le premier mois, puis le dernier
+function choisirMois(imm, { nom, libelle, debut, fin, sauf }, envoyer) {
+  let a = debut, z = fin, attente = false, an = Math.floor(debut / 12);
+  fenetre(nom, (d) => {
+    const zone = h('div', { class: 'colonne' });
+    const toucher = (k) => {
+      if (attente) { [a, z] = [Math.min(a, k), Math.max(a, k)]; attente = false; } else { a = z = k; attente = true; }
+      dessiner();
+    };
+    const dessiner = () => {
+      const cles = clesEntre(a, z), prises = cles.filter((k) => situationDuMois(imm, k, sauf));
+      const refus = prises.length ? 'Ces mois sont déjà dans une autre situation : ' + [...new Set(prises.map((k) => libelleSituation(situationDuMois(imm, k, sauf))))].join(', ') + '.'
+        : cles.length > 12 ? 'Une situation couvre 12 mois au maximum.' : '';
+      const total = refus ? null : calculer(imm, a, z);
+      const valider = bouton(libelle, async () => { if (await essayer(() => envoyer(a, z))) { fermer(d); annonce('Enregistré'); } }, 'plein');
+      valider.disabled = !!refus;
+      const annee = (n) => () => { an += n; dessiner(); };
+      zone.replaceChildren(...[
+        h('p', null, attente ? 'Touchez maintenant le dernier mois (ou gardez un seul mois).' : 'Touchez le premier mois, puis le dernier.'),
+        h('div', { class: 'annee' }, bouton('‹ ' + (an - 1), annee(-1), 'petit'), h('strong', null, String(an)), bouton((an + 1) + ' ›', annee(1), 'petit')),
+        h('div', { class: 'choix-mois' }, MOIS_C.map((m, i) => {
+          const k = an * 12 + i, s = situationDuMois(imm, k, sauf), pris = k >= a && k <= z;
+          return h('button', { type: 'button', class: (pris ? 'choisi' : '') + (s ? ' pris' : ''), disabled: !!s, 'aria-pressed': String(pris), 'aria-label': nomMois(k), onclick: () => toucher(k) }, m);
+        })),
+        D.situations.some((s) => s.immeuble_id === imm && s.id !== sauf && Math.floor(cleMois(s.debut) / 12) <= an && Math.floor(cleMois(s.fin) / 12) >= an)
+          ? h('p', { class: 'note' }, 'Mois grisés : déjà dans une autre situation. Pour les reprendre, ouvrez-la et touchez « Changer les mois » (si elle n’est pas validée).') : null,
+        h('h3', null, periodeTxt(a, z).replace(/^./, (c) => c.toUpperCase()) + ' · ' + cles.length + ' mois'),
+        refus ? h('p', { class: 'erreur', role: 'alert' }, refus) : tableauMois(repartir(moisCalcules(imm, a, z), total.commission)),
+        h('div', { class: 'actions' }, valider)].filter(Boolean));
+    };
+    dessiner();
+    return zone;
+  });
+}
 function nouvelleSituation(imm) {
   const fins = D.situations.filter((s) => s.immeuble_id === imm).map((s) => cleMois(s.fin));
   const a = fins.length ? Math.max(...fins) + 1 : cleMois(aujourdhui());
-  saisir('Nouvelle situation · ' + immeuble(imm).nom, [
-    { n: 'debut', t: 'Du mois de', type: 'mois', v: isoMois(a).slice(0, 7), requis: true },
-    { n: 'fin', t: 'Au mois de', type: 'mois', v: isoMois(Math.max(a, cleMois(aujourdhui()))).slice(0, 7), requis: true },
-  ], 'Créer', async (v) => {
-    const x = cleMois(v.debut + '-01'), y = cleMois(v.fin + '-01');
-    if (y < x) throw new Error('Le mois de fin est avant le début.');
-    if (y - x > 11) throw new Error('Une situation couvre 12 mois au maximum.');
-    if (Math.floor(x / 12) !== Math.floor(y / 12)) throw new Error('Une situation reste dans la même année.');
-    if (D.situations.some((s) => s.immeuble_id === imm && cleMois(s.debut) <= y && cleMois(s.fin) >= x)) throw new Error('Ces mois sont déjà dans une autre situation.');
-    const s = await api.ajouter('situations', { immeuble_id: imm, debut: v.debut + '-01', fin: v.fin + '-01' });
+  choisirMois(imm, { nom: 'Nouvelle situation · ' + immeuble(imm).nom, libelle: 'Créer la situation', debut: a, fin: Math.max(a, cleMois(aujourdhui())) }, async (x, y) => {
+    const s = await api.ajouter('situations', { immeuble_id: imm, debut: isoMois(x), fin: isoMois(y) });
     await charger(['situations']); location.hash = '#/situation/' + s.id;
+  });
+}
+function changerMois(s) {
+  choisirMois(s.immeuble_id, { nom: 'Changer les mois · ' + immeuble(s.immeuble_id).nom, libelle: 'Enregistrer ces mois', debut: cleMois(s.debut), fin: cleMois(s.fin), sauf: s.id }, async (x, y) => {
+    await api.modifier('situations', { id: s.id }, { debut: isoMois(x), fin: isoMois(y) });
+    delete choix_.moisSit; await charger(['situations']); afficher();
   });
 }
 function pageSituations() {
@@ -1450,15 +1549,15 @@ function pageSituations() {
         f(v.total), f(v.commission), f(v.dep), h('strong', null, f(v.net)), verse ? f(verse) : '–', h('a', { class: 'btn petit', href: '#/situation/' + s.id }, 'Ouvrir')];
     }), { vide: 'Aucune situation.' }))];
 }
-function comptes(v) {
+function comptes(v, mois) {
   const ligne = (n, m, genre) => h('div', { class: 'ligne ' + (genre || '') }, h('span', null, n), h('strong', null, m));
   return h('div', { class: 'comptes' },
-    ligne('Total encaissé', f(v.total) + ' F'),
+    ligne(mois ? 'Encaissé dans le mois' : 'Total encaissé', f(v.total) + ' F'),
     v.anciennes.map((x) => ligne('dont dette payée (ancien fichier) : ' + x.libelle, f(x.montant), 'detail')),
     ligne('Frais d’agence ' + (parametre('commission_pourcent') || 5) + ' % (commission de Sidibé)', '- ' + f(v.commission)),
     v.depenses.map((x) => ligne(x.libelle, '- ' + f(x.montant), 'detail')),
     ligne('Total des dépenses', '- ' + f(v.dep)),
-    ligne('Net à verser au propriétaire', f(v.net) + ' F', 'net'));
+    ligne(mois ? 'Net du mois' : 'Net à verser au propriétaire', f(v.net) + ' F', 'net'));
 }
 function enTete(imm, periode) {
   return h('div', { class: 'entete-impression' }, h('h2', null, parametre('nom_societe')),
@@ -1470,38 +1569,57 @@ function pageSituation(id) {
   const imm = s.immeuble_id, v = vueSituation(s), validee = s.statut === 'validee', periode = libelleSituation(s);
   const vers = versementsDe(s), verse = somme(vers, (o) => o.montant - o.hors_situation), reste = v.net - verse;
   const obs = D.observations.filter((o) => o.situation_id === s.id);
+  const detail = moisSituation(s, v), plusieurs = detail.mois.length > 1;
+  const vm = (plusieurs && choix_.moisSit && choix_.moisSit.id === s.id && detail.mois.find((x) => x.a === choix_.moisSit.k)) || null;
+  const voirMois = (k) => { choix_.moisSit = { id: s.id, k }; afficher(); };
+  const onglets = plusieurs ? h('div', { class: 'ecran' }, choix([[0, 'Total global'], ...detail.mois.map((x) => [x.a, MOIS_C[x.a % 12]])], vm ? vm.a : 0, voirMois)) : null;
   const maj = async (valeurs) => { await api.modifier('situations', { id: s.id }, valeurs); await charger(['situations']); afficher(); };
   const valider = () => confirmer('Valider la situation ' + periode + ' ? Les chiffres seront figés et Sidibé ne pourra plus modifier cette période. ' +
     (vers.length ? '' : 'Attention : aucun versement n’y est encore rattaché. ') + 'Vérifiez que toutes les dépenses sont saisies.', 'Valider la situation', async () => {
     await charger();
     const c = calculer(imm, cleMois(s.debut), cleMois(s.fin));
-    const vue = { ...c, lignes: c.lignes.map((l) => ({ ...l, cases: l.cases.map(({ k, p, d, tard, mois }) => ({ k, p, d, tard, mois })) })) };
+    const vue = { ...copieVue(c), mois: moisCalcules(imm, c.a, c.z).map(copieVue) };
     await maj({ statut: 'validee', validee_le: new Date().toISOString(), total: c.total, commission: c.commission, depenses: c.dep, net: c.net, detail: { format: 2, anciennes: c.anciennes, vue } });
   });
-  const message = ['*' + parametre('nom_societe') + '*', 'Situation ' + immeuble(imm).nom + ' · ' + periode + (validee ? '' : ' (non validée)'), '',
-    'Total encaissé : ' + f(v.total) + ' F', 'Frais d’agence 5 % : ' + f(v.commission) + ' F', 'Dépenses : ' + f(v.dep) + ' F', ...v.depenses.map((x) => '• ' + x.libelle + ' : ' + f(x.montant)),
+  const debutMsg = (titreMsg) => ['*' + parametre('nom_societe') + '*', titreMsg + (validee ? '' : ' (non validée)'), ''];
+  const lignesDep = (x) => x.depenses.map((d) => '• ' + d.libelle + ' : ' + f(d.montant));
+  const message = (vm ? [...debutMsg('Situation ' + immeuble(imm).nom + ' · ' + periodeTxt(vm.a, vm.a)), 'Détail d’un mois de la situation ' + periode, '',
+    'Encaissé : ' + f(vm.total) + ' F', 'Frais d’agence 5 % : ' + f(vm.commission) + ' F', 'Dépenses : ' + f(vm.dep) + ' F', ...lignesDep(vm), '*Net du mois : ' + f(vm.net) + ' F*']
+    : [...debutMsg('Situation ' + immeuble(imm).nom + ' · ' + periode),
+    ...(plusieurs ? [...detail.mois.map((x) => nomMois(x.a) + ' : reçu ' + f(x.total) + ', dépenses ' + f(x.dep) + ', net ' + f(x.net)), ''] : []),
+    'Total encaissé : ' + f(v.total) + ' F', 'Frais d’agence 5 % : ' + f(v.commission) + ' F', 'Dépenses : ' + f(v.dep) + ' F', ...lignesDep(v),
     '*Net : ' + f(v.net) + ' F*', 'Versé : ' + f(verse) + ' F', reste >= 0 ? 'Reste à verser : ' + f(reste) + ' F' : 'Versé en plus : ' + f(-reste) + ' F',
-    ...obs.filter((o) => o.valide).map((o) => 'Note : ' + o.texte)].join('\n');
+    ...obs.filter((o) => o.valide).map((o) => 'Note : ' + o.texte)]).join('\n');
   const numero = proprio(immeuble(imm).proprietaire_id).telephone;
   return [
     h('p', { class: 'ecran' }, h('a', { href: '#/situations', onclick: () => { choix_.imm = imm; } }, '‹ Situations')),
     h('div', { class: 'titre ecran' }, h('div', null, validee ? pastille('Validée', 'vert') : pastille('À valider', 'jaune')), h('div', { class: 'actions' },
       bouton('Imprimer', () => window.print()), lecture() ? null : [lienWa('Envoyer au propriétaire', numero, message), lienWa('Envoyer à Sidibé', parametre('whatsapp_agent'), message),
+      vm ? null : [!validee && !s.detail ? bouton('Changer les mois', () => changerMois(s)) : null,
       validee ? bouton('Rouvrir', () => confirmer('Rouvrir cette situation ? Les chiffres seront recalculés à partir des saisies.', 'Rouvrir', () => maj({ statut: 'brouillon', validee_le: null, total: null, commission: null, depenses: null, net: null }))) : bouton('Valider', valider, 'plein'),
-      !validee && !s.detail && !vers.length && !obs.length ? bouton('Supprimer', () => confirmer('Supprimer cette situation vide ?', 'Supprimer', async () => { await api.supprimer('situations', { id: s.id }); await charger(['situations']); location.hash = '#/situations'; }, 'danger'), 'danger') : null])),
-    carte(enTete(imm, periode), grille(v), legende(), comptes(v)),
-    lecture() && !MOI.voit_finances ? null : carte(titre('Versements', lecture() ? null : h('a', { class: 'btn petit ecran', href: '#/banque', onclick: () => { choix_.banque = imm; } }, 'Ajouter dans « Banque »')),
+      !validee && !s.detail && !vers.length && !obs.length ? bouton('Supprimer', () => confirmer('Supprimer cette situation vide ?', 'Supprimer', async () => { await api.supprimer('situations', { id: s.id }); await charger(['situations']); location.hash = '#/situations'; }, 'danger'), 'danger') : null]])),
+    onglets,
+    vm ? carte(enTete(imm, periodeTxt(vm.a, vm.a)), h('h3', { class: 'ecran' }, nomMois(vm.a)), grille(vm), legende(), comptes(vm, true),
+      h('p', { class: 'note' }, 'Loyers tels qu’ils étaient à la fin du mois. Un loyer payé plus tard est compté dans le mois où l’argent est reçu.'),
+      lecture() ? null : h('p', { class: 'ecran' }, h('a', { class: 'btn petit', href: '#/depenses', onclick: () => { choix_.imm = imm; choix_.anDep = Math.floor(vm.a / 12); } }, 'Ajouter ou corriger une dépense'))) : null,
+    !vm && plusieurs ? carte(enTete(imm, periode), titre('Mois par mois'), tableauMois(detail.mois, voirMois),
+      detail.ecart ? h('p', { class: 'erreur' }, 'Des saisies ont changé depuis la validation : le détail par mois ne redonne plus les chiffres validés ci-dessous.') : null,
+      h('p', { class: 'note ecran' }, 'Touchez un mois pour le vérifier. Chaque dépense compte dans le mois de sa date.')) : null,
+    vm ? null : carte(plusieurs ? null : enTete(imm, periode), grille(v), legende(), comptes(v)),
+    vm || (lecture() && !MOI.voit_finances) ? null : carte(titre('Versements', lecture() ? null : h('a', { class: 'btn petit ecran', href: '#/banque', onclick: () => { choix_.banque = imm; } }, 'Ajouter dans « Banque »')),
       tableau([['Date'], ['Mode'], ['Motif'], ['Compté', 'd']], vers.map((o) => [jour(o.date), MODES_OP.find((x) => x[0] === o.mode)[1], o.motif + (o.hors_situation ? ' (dont ' + f(o.hors_situation) + ' hors situation)' : ''), f(o.montant - o.hors_situation)]), { vide: 'Aucun versement rattaché.' }),
       h('div', { class: 'comptes' }, h('div', { class: 'ligne net' }, h('span', null, reste >= 0 ? 'Reste à verser' : 'Versé en plus'), h('strong', null, f(Math.abs(reste)) + ' F'))),
       h('p', null, 'Commission de Sidibé : ' + (s.commission_payee_le ? 'payée (' + jour(s.commission_payee_le) + ')' : 'pas encore payée') + ' '),
       lecture() ? null : h('div', { class: 'actions ecran' }, bouton(s.commission_payee_le ? 'Corriger la date de paiement' : 'Noter la commission payée', () => saisir('Commission de Sidibé', [
         { n: 'date', t: 'Payée le (vide si pas payée)', type: 'date', v: s.commission_payee_le || aujourdhui() }], 'Enregistrer', (x) => maj({ commission_payee_le: x.date || null })), 'petit'))),
-    carte(titre('Observations', lecture() ? null : bouton('Ajouter', () => observation(imm, s.id), 'petit ecran')),
+    vm ? null : siImprime(obs.some((o) => o.valide), carte(titre('Observations', lecture() ? null : bouton('Ajouter', () => observation(imm, s.id), 'petit ecran')),
       tableau([['Observation'], ['État'], ['']], obs.map((o) => ({ genre: o.valide ? '' : 'ecran', cases: [o.texte, o.valide ? pastille('Validée', 'vert') : pastille('À valider', 'jaune'),
         lecture() ? '' : h('div', { class: 'actions ecran' }, bouton('Modifier', () => observation(imm, s.id, o), 'petit'), bouton(o.valide ? 'Retirer la validation' : 'Valider', () => essayer(async () => { await api.modifier('observations', { id: o.id }, { valide: !o.valide }); await charger(['observations']); afficher(); }), 'petit'),
-          bouton('Supprimer', () => confirmer('Supprimer cette observation ?', 'Supprimer', async () => { await api.supprimer('observations', { id: o.id }); await charger(['observations']); afficher(); }, 'danger'), 'petit danger'))] })), { vide: 'Aucune observation.' })),
+          bouton('Supprimer', () => confirmer('Supprimer cette observation ?', 'Supprimer', async () => { await api.supprimer('observations', { id: o.id }); await charger(['observations']); afficher(); }, 'danger'), 'petit danger'))] })), { vide: 'Aucune observation.' }))),
   ];
 }
+// une carte sans rien à imprimer reste à l'écran seulement
+function siImprime(oui, c) { if (!oui) c.classList.add('ecran'); return c; }
 function observation(imm, situation, o) {
   saisir('Observation', [{ n: 'texte', t: 'Texte', type: 'long', v: o ? o.texte : '', requis: true }], 'Enregistrer', async (v) => {
     if (o) await api.modifier('observations', { id: o.id }, { texte: v.texte }); else await api.ajouter('observations', { immeuble_id: imm, situation_id: situation, texte: v.texte });
@@ -1525,7 +1643,8 @@ function pagePeriode() {
   const note = h('p', { class: 'note' }, 'Calculé aujourd’hui à partir des saisies. La situation validée fait foi.');
   if (p.qui[0] === 'i') {
     const imm = Number(p.qui.slice(1)), v = calculer(imm, a, z);
-    return [...tete, carte(enTete(imm, periodeTxt(a, z)), grille(v), legende(), comptes(v), note)];
+    return [...tete, z > a ? carte(enTete(imm, periodeTxt(a, z)), titre('Mois par mois'), tableauMois(repartir(moisCalcules(imm, a, z), v.commission))) : null,
+      carte(z > a ? null : enTete(imm, periodeTxt(a, z)), grille(v), legende(), comptes(v), note)];
   }
   const owner = p.qui.slice(1), blocs = D.immeubles.filter((i) => i.proprietaire_id === owner).map((i) => [i.nom, calculer(i.id, a, z)]);
   const t = (k) => f(somme(blocs, ([, v]) => v[k]));
@@ -1805,6 +1924,7 @@ const racine = () => document.getElementById('app');
 function afficher() {
   if (!pret) return;
   const [nom = '', arg] = location.hash.replace(/^#\/?/, '').split('/');
+  if (nom !== 'situation') delete choix_.moisSit; // une situation s'ouvre sur le total global
   const pages = PAGES_ROLE[MOI.role](), page = pages[nom] || pages[''];
   const section = { fiche: 'locataires', entree: 'locataires', situation: 'situations', periode: 'situations' }[nom] || nom;
   const memeAdresse = derniereAdresse === location.hash, haut = window.scrollY;
