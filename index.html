@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-s9MnlUQ176reVP7rEibGpvvipNHkkPQy3ROIyM1Ns/o='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://rxwbfciljrholydsikfq.supabase.co">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-RvPdP+iGYehWS3vEbs1M94qF78cHuqSA+8ckeuYhfn8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://rxwbfciljrholydsikfq.supabase.co">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -1574,8 +1574,9 @@ function pageSituation(id) {
   const voirMois = (k) => { choix_.moisSit = { id: s.id, k }; afficher(); };
   const onglets = plusieurs ? h('div', { class: 'ecran' }, choix([[0, 'Total global'], ...detail.mois.map((x) => [x.a, MOIS_C[x.a % 12]])], vm ? vm.a : 0, voirMois)) : null;
   const maj = async (valeurs) => { await api.modifier('situations', { id: s.id }, valeurs); await charger(['situations']); afficher(); };
-  const valider = () => confirmer('Valider la situation ' + periode + ' ? Les chiffres seront figés et Sidibé ne pourra plus modifier cette période. ' +
-    (vers.length ? '' : 'Attention : aucun versement n’y est encore rattaché. ') + 'Vérifiez que toutes les dépenses sont saisies.', 'Valider la situation', async () => {
+  const valider = (maj_) => confirmer(maj_ ? 'Mettre à jour la situation ' + periode + ' ? Les chiffres sont recalculés avec les dépenses et paiements saisis depuis la validation, puis figés de nouveau.'
+    : 'Valider la situation ' + periode + ' ? Les chiffres seront figés et Sidibé ne pourra plus modifier cette période. ' +
+    (vers.length ? '' : 'Attention : aucun versement n’y est encore rattaché. ') + 'Vérifiez que toutes les dépenses sont saisies.', maj_ ? 'Mettre à jour' : 'Valider la situation', async () => {
     await charger();
     const c = calculer(imm, cleMois(s.debut), cleMois(s.fin));
     const vue = { ...copieVue(c), mois: moisCalcules(imm, c.a, c.z).map(copieVue) };
@@ -1596,7 +1597,8 @@ function pageSituation(id) {
     h('div', { class: 'titre ecran' }, h('div', null, validee ? pastille('Validée', 'vert') : pastille('À valider', 'jaune')), h('div', { class: 'actions' },
       bouton('Imprimer', () => window.print()), lecture() ? null : [lienWa('Envoyer au propriétaire', numero, message), lienWa('Envoyer à Sidibé', parametre('whatsapp_agent'), message),
       vm ? null : [!validee && !s.detail ? bouton('Changer les mois', () => changerMois(s)) : null,
-      validee ? bouton('Rouvrir', () => confirmer('Rouvrir cette situation ? Les chiffres seront recalculés à partir des saisies.', 'Rouvrir', () => maj({ statut: 'brouillon', validee_le: null, total: null, commission: null, depenses: null, net: null }))) : bouton('Valider', valider, 'plein'),
+      validee ? bouton('Mettre à jour', () => valider(true), 'plein') : null,
+      validee ? bouton('Rouvrir', () => confirmer('Rouvrir cette situation ? Les chiffres seront recalculés à partir des saisies.', 'Rouvrir', () => maj({ statut: 'brouillon', validee_le: null, total: null, commission: null, depenses: null, net: null }))) : bouton('Valider', () => valider(false), 'plein'),
       !validee && !s.detail && !vers.length && !obs.length ? bouton('Supprimer', () => confirmer('Supprimer cette situation vide ?', 'Supprimer', async () => { await api.supprimer('situations', { id: s.id }); await charger(['situations']); location.hash = '#/situations'; }, 'danger'), 'danger') : null]])),
     onglets,
     vm ? carte(enTete(imm, periodeTxt(vm.a, vm.a)), h('h3', { class: 'ecran' }, nomMois(vm.a)), grille(vm), legende(), comptes(vm, true),
