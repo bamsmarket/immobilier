@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-RvPdP+iGYehWS3vEbs1M94qF78cHuqSA+8ckeuYhfn8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://rxwbfciljrholydsikfq.supabase.co">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-xux+HS9z6C6SxP9eJdOIjzRrGwjOZIeFmivCzHBTqkE='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://rxwbfciljrholydsikfq.supabase.co">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -130,6 +130,8 @@ h3 { font-size: 17px; margin: 6px 0 0; color: var(--vert); }
 .personne.barre > span:first-child { text-decoration: line-through; color: #6B7773; }
 .periode { display: flex; flex-direction: column; gap: 4px; padding: 10px 0; border-top: 2px solid var(--trait); }
 tr.eteint td { color: #6B7773; background: #ECEEED; }
+.releve-pages { display: flex; flex-direction: column; gap: 10px; }
+.releve-pages img { width: 100%; border: 1px solid #DCE4E1; border-radius: 6px; }
 .annee { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .annee strong { font-size: 20px; }
 .choix-mois { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
@@ -783,6 +785,25 @@ function ancienLocataire(l, entree, sortie, apres, montrer) {
     await montrer(bail);
   }, h('p', null, 'Locataire déjà reparti. Ensuite, touchez ses mois pour encaisser ou noter le loyer dû.'));
 }
+// menu « état du mois » : dette, payé ou effacée
+function etatMois(b, m, cle, d, refaire, majMois) {
+  const reste = m ? resteMois(m) : 0, actuel = m && m.efface ? 'e' : m && reste <= 0 && payeMois(m) > 0 ? 'p' : m && reste > 0 ? 'd' : '';
+  const choisir = async (v) => {
+    if (v === actuel) return;
+    if (v === 'p') { fermer(d); return encaisser(b); }
+    if (v === 'd') {
+      if (!m) { if (await essayer(async () => { await api.ajouter('mois_loyer', { bail_id: b.id, mois: cle, du: b.loyer }); await charger(['mois_loyer']); afficher(); })) refaire(); return; }
+      if (m.efface) { if (await essayer(() => majMois(m, { efface: false }))) refaire(); return; }
+      annonce('Ce mois est payé. Pour le remettre en dette, annulez d’abord le paiement ci-dessous.', 'erreur'); return refaire();
+    }
+    if (v === 'e') {
+      if (!m || reste <= 0) { annonce('Il n’y a pas de dette à effacer pour ce mois.', 'erreur'); return refaire(); }
+      confirmer('Effacer la dette de ' + f(reste) + ' F (' + moisTxt(cle) + ') ?', 'Effacer la dette', async () => { await majMois(m, { efface: true }); refaire(); }, 'violet');
+    }
+  };
+  return h('div', { class: 'champs' }, h('label', null, 'État du mois', h('select', { onchange: (e) => choisir(e.target.value) },
+    [['', '— choisir —'], ['d', 'Dette (loyer dû)'], ['p', 'Payé (encaisser)'], ['e', 'Dette effacée']].map(([v, t]) => h('option', { value: v, selected: v === actuel }, t)))));
+}
 function ouvrirMois(c) {
   if (!c.bail) return ouvrirVide(c);
   const b = X.bail.get(c.bail), cle = isoMois(c.mois);
@@ -796,6 +817,7 @@ function ouvrirMois(c) {
       m ? h('div', { class: 'chiffres' }, chiffre('Dû', f(m.du)), chiffre('Payé', f(payeMois(m)), 'vert'),
         chiffre(m.efface ? 'Effacé' : 'Reste', f(m.du - payeMois(m)), m.efface ? 'violet' : resteMois(m) ? 'rouge' : '')) : h('p', null, 'Aucun loyer noté pour ce mois.'),
       m && m.note ? h('p', { class: 'note' }, m.note) : null,
+      etatMois(b, m, cle, d, refaire, majMois),
       aff.length ? tableau([['Date'], ['Reçu'], ['Pour ce mois', 'd'], ['']], aff.map((a) => {
         const p = X.paiement.get(a.paiement_id);
         return { genre: p.annule ? 'annule' : '', cases: [jour(p.date), numeroRecu(p) + (p.annule ? ' (annulé)' : ''), f(a.montant),
@@ -1081,6 +1103,154 @@ function montrerRecu(p) {
   fenetreRecu(X.bail.get(p.bail_id), donneesRecu(p));
 }
 function recuCaution(b, c) { fenetreRecu(b, donneesCaution(b, c)); }
+// ---------- Document A4 d'une situation : PDF à garder, imprimer ou envoyer
+const COUL_CASE = { vert: ['#15803D', '#fff'], jaune: ['#FFE100', '#17211E'], rouge: ['#D50000', '#fff'], violet: ['#7B1FA2', '#fff'], orange: ['#FF7A00', '#17211E'], bleu: ['#1565C0', '#fff'], cyan: ['#00B8D4', '#17211E'], ancien: ['#F6D5D5', '#6E0000'], '': ['#fff', '#3F4A46'] };
+
+// d : { titre, sousTitre, vue, mois (liste ou null), verse, reste, versements, observations, statut, commissionPayee }
+function dessinerReleve(d) {
+  const L = 1754, H = 1240, M = 64, VERT = '#14463A', SABLE = '#F2C879', GRIS = '#5F6E69', NOIR = '#17211E', TRAIT = '#DCE4E1', FOND = '#EDF3F0';
+  const pages = [];
+  let c, y;
+  const police = (t, g = 400) => { c.font = g + ' ' + t + 'px "Source Sans 3", Inter, system-ui, sans-serif'; };
+  const texte = (t, x, yy, taille, { gras = 400, couleur = NOIR, droite = false, centre = false, max } = {}) => {
+    police(taille, gras); c.fillStyle = couleur; c.textAlign = droite ? 'right' : centre ? 'center' : 'left'; c.textBaseline = 'alphabetic';
+    let s = taille;
+    while (max && c.measureText(t).width > max && s > 11) police(--s, gras);
+    c.fillText(t, x, yy);
+  };
+  const bloc = (x, yy, l, hh, couleur, rayon = 10) => { c.fillStyle = couleur; c.beginPath(); c.roundRect(x, yy, l, hh, rayon); c.fill(); };
+  const page = () => {
+    const toile = document.createElement('canvas'); toile.width = L; toile.height = H; pages.push(toile);
+    c = toile.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, L, H);
+    c.fillStyle = VERT; c.fillRect(0, 0, L, 120); c.fillStyle = SABLE; c.fillRect(0, 120, L, 6);
+    texte(d.societe.toUpperCase(), M, 62, 38, { gras: 800, couleur: '#fff', max: 1000 });
+    texte('Situation de gestion · ' + d.immeuble, M, 100, 26, { gras: 600, couleur: SABLE, max: 1000 });
+    texte(d.periode, L - M, 62, 34, { gras: 700, couleur: '#fff', droite: true });
+    texte(d.statut, L - M, 100, 24, { gras: 600, couleur: SABLE, droite: true });
+    y = 166;
+  };
+  const place = (hh) => { if (y + hh > H - 80) page(); };
+  const titre2 = (t) => { place(240); texte(t, M, y + 26, 30, { gras: 800, couleur: VERT }); c.fillStyle = TRAIT; c.fillRect(M, y + 40, L - 2 * M, 3); y += 62; };
+  // tableau simple : cols = [{t, l, droite}] ; lignes = tableaux de texte ; pied = ligne de texte
+  const tableau = (cols, lignes, pied) => {
+    const poids = cols.reduce((s, k) => s + k.l, 0), largeur = L - 2 * M, xs = [];
+    let x = M; cols.forEach((k) => { xs.push(x); x += k.l / poids * largeur; });
+    const entete = () => { bloc(M, y, largeur, 40, VERT, 6); cols.forEach((k, i) => texte(k.t, k.droite ? xs[i] + k.l / poids * largeur - 14 : xs[i] + 14, y + 28, 22, { gras: 700, couleur: '#fff', droite: k.droite })); y += 40; };
+    place(40 + 44 * Math.min(lignes.length + 1, 3)); entete();
+    const rangee = (r, fond, gras) => {
+      if (y + 44 > H - 80) { page(); entete(); }
+      if (fond) { c.fillStyle = fond; c.fillRect(M, y, largeur, 44); }
+      cols.forEach((k, i) => texte(String(r[i] == null ? '' : r[i]), k.droite ? xs[i] + k.l / poids * largeur - 14 : xs[i] + 14, y + 30, 23, { gras: gras ? 800 : 400, droite: k.droite, max: k.l / poids * largeur - 24 }));
+      c.fillStyle = TRAIT; c.fillRect(M, y + 43, largeur, 1); y += 44;
+    };
+    lignes.forEach((r) => rangee(r)); if (pied) rangee(pied, FOND, true);
+    y += 26;
+  };
+
+  page();
+  // chiffres clés
+  const v = d.vue, cles = [['Encaissé', f(v.total) + ' F', NOIR], ['Frais d’agence ' + d.pourcent + ' %', f(v.commission) + ' F', NOIR], ['Dépenses', f(v.dep) + ' F', NOIR], ['Net à verser', f(v.net) + ' F', VERT]];
+  if (d.verse != null) cles.push(['Déjà versé', f(d.verse) + ' F', NOIR], [d.reste >= 0 ? 'Reste à verser' : 'Versé en plus', f(Math.abs(d.reste)) + ' F', d.reste > 0 ? '#C40000' : VERT]);
+  const lc = (L - 2 * M - (cles.length - 1) * 16) / cles.length;
+  cles.forEach(([n, m, col], i) => { const x = M + i * (lc + 16); bloc(x, y, lc, 112, i === 3 ? '#E3F1EA' : FOND, 14); texte(n, x + 18, y + 38, 22, { gras: 600, couleur: GRIS, max: lc - 30 }); texte(m, x + 18, y + 86, 36, { gras: 800, couleur: col, max: lc - 30 }); });
+  y += 112 + 22;
+  texte('Propriétaire : ' + d.proprietaire + ' · Établi le ' + d.date, M, y + 18, 22, { couleur: GRIS }); y += 40;
+
+  if (d.mois && d.mois.length > 1) {
+    titre2('Mois par mois');
+    const t = (g) => f(somme(d.mois, (x) => x[g]));
+    tableau([{ t: 'Mois', l: 3 }, { t: 'Encaissé', l: 2, droite: true }, { t: 'Commission', l: 2, droite: true }, { t: 'Dépenses', l: 2, droite: true }, { t: 'Net', l: 2, droite: true }],
+      d.mois.map((x) => [x.nom, f(x.total), f(x.commission), f(x.dep), f(x.net)]), ['Total global', t('total'), t('commission'), t('dep'), t('net')]);
+  }
+  titre2('Comptes');
+  const lignes = [['Total encaissé (loyers, arriérés, avances)', f(v.total)], ...v.anciennes.map((x) => ['   dont dette payée : ' + x.libelle, f(x.montant)]),
+    ['Frais d’agence ' + d.pourcent + ' % (commission de ' + d.agent + ')', '- ' + f(v.commission)], ...v.depenses.map((x) => ['   ' + x.libelle + (x.date ? ' (' + jour(x.date) + ')' : ''), '- ' + f(x.montant)]),
+    ['Total des dépenses', '- ' + f(v.dep)]];
+  tableau([{ t: 'Désignation', l: 8 }, { t: 'Montant (F CFA)', l: 2, droite: true }], lignes, [d.mois && d.mois.length === 1 ? 'Net du mois' : 'Net à verser au propriétaire', f(v.net)]);
+  if (d.versements) {
+    titre2('Versements au propriétaire');
+    tableau([{ t: 'Date', l: 2 }, { t: 'Mode', l: 2 }, { t: 'Motif', l: 6 }, { t: 'Montant (F CFA)', l: 2, droite: true }], d.versements.map((o) => [o.date, o.mode, o.motif, f(o.montant)]).concat(d.versements.length ? [] : [['', '', 'Aucun versement rattaché.', '']]),
+      d.versements.length ? ['', '', 'Total versé', f(d.verse)] : null);
+    texte('Commission de ' + d.agent + ' : ' + d.commissionPayee, M, y + 6, 22, { couleur: GRIS }); y += 36;
+  }
+  if (d.observations && d.observations.length) { titre2('Observations'); d.observations.forEach((o) => { place(40); texte('• ' + o, M, y + 24, 23, { max: L - 2 * M }); y += 38; }); }
+
+  // grille des loyers
+  titre2('Loyers par logement');
+  const mois = []; for (let k = v.a; k <= v.z; k++) mois.push(k);
+  const memeAn = Math.floor(v.a / 12) === Math.floor(v.z / 12);
+  const colsG = [{ t: 'Logement', l: 1.6 }, { t: 'Locataire', l: 2.8 }, { t: 'Loyer', l: 1.2, droite: true }], largeur = L - 2 * M;
+  const wm = Math.max(1.5, Math.min(3, 14 / mois.length));
+  mois.forEach((k) => colsG.push({ t: MOIS_C[k % 12] + (memeAn ? '' : ' ' + String(Math.floor(k / 12)).slice(2)), l: wm, m: true }));
+  const avecArr = v.lignes.some((l) => l.arrieres); if (avecArr) colsG.push({ t: 'Arriérés', l: 1.5, droite: true });
+  colsG.push({ t: 'Total reçu', l: 1.8, droite: true });
+  const poids = colsG.reduce((s, k) => s + k.l, 0), xs = []; let xx = M; colsG.forEach((k) => { xs.push(xx); xx += k.l / poids * largeur; });
+  const lg = (i) => colsG[i].l / poids * largeur, HL = 46;
+  const enteteG = () => { bloc(M, y, largeur, 40, VERT, 6); colsG.forEach((k, i) => texte(k.t, k.droite ? xs[i] + lg(i) - 10 : k.m ? xs[i] + lg(i) / 2 : xs[i] + 10, y + 28, 21, { gras: 700, couleur: '#fff', droite: k.droite, centre: k.m })); y += 40; };
+  enteteG();
+  const ligneG = (r, gras) => {
+    if (y + HL > H - 150) { page(); enteteG(); }
+    r.forEach((t, i) => {
+      if (colsG[i].m && t && t.g != null) { const [fd, co] = COUL_CASE[t.g] || COUL_CASE['']; bloc(xs[i] + 3, y + 4, lg(i) - 6, HL - 8, fd, 7); texte(t.t, xs[i] + lg(i) / 2, y + 31, 20, { gras: 700, couleur: co, centre: true, max: lg(i) - 12 }); }
+      else texte(t.t != null ? t.t : t, colsG[i].droite ? xs[i] + lg(i) - 10 : xs[i] + 10, y + 31, 22, { gras: gras ? 800 : 400, droite: colsG[i].droite, max: lg(i) - 18 });
+    });
+    c.fillStyle = TRAIT; c.fillRect(M, y + HL - 1, largeur, 1); y += HL;
+  };
+  v.lignes.forEach((l) => ligneG([l.lot, l.nom || '', l.loyer ? f(l.loyer) : '–', ...l.cases.map((k) => { const [t, g] = contenuCase(k); return { t, g }; }), ...(avecArr ? [l.arrieres ? f(l.arrieres) : '–'] : []), f(l.total)]));
+  const pm = (fn) => mois.map((k, i) => ({ t: f(somme(v.lignes, (l) => fn(l.cases[i]))) }));
+  c.fillStyle = FOND; c.fillRect(M, y, largeur, HL * 2);
+  ligneG(['Total payé', '', '', ...pm((k) => k.p), ...(avecArr ? [f(somme(v.lignes, (l) => l.arrieres))] : []), f(somme(v.lignes, (l) => l.total))], true);
+  c.fillStyle = FOND; c.fillRect(M, y, largeur, HL);
+  ligneG(['Reste dû', '', '', ...pm((k) => (k.k === 'd' ? k.d : 0)), ...(avecArr ? [''] : []), ''], true);
+  // légende
+  y += 22; place(60); let lx = M;
+  [['vert', 'Payé'], ['jaune', 'Dette payée'], ['rouge', 'Dette'], ['violet', 'Effacée'], ['ancien', 'Ancienne dette non réclamée'], ['orange', 'Vide'], ['bleu', 'Réservé'], ['cyan', 'Famille']].forEach(([g, t]) => {
+    bloc(lx, y, 24, 24, COUL_CASE[g][0], 5); texte(t, lx + 34, y + 20, 21, { couleur: GRIS }); police(21); lx += 34 + c.measureText(t).width + 30;
+  });
+  // numéros de page
+  pages.forEach((p, i) => { const k = p.getContext('2d'); k.font = '400 20px "Source Sans 3", system-ui, sans-serif'; k.fillStyle = GRIS; k.textAlign = 'center'; k.fillText(d.societe + ' · page ' + (i + 1) + ' / ' + pages.length, L / 2, H - 28); });
+  return pages;
+}
+
+// PDF minimal : une image JPEG par page A4 paysage
+async function pdfDePages(toiles) {
+  const jpeg = await Promise.all(toiles.map((t) => new Promise((ok, non) => t.toBlob((b) => (b ? b.arrayBuffer().then((x) => ok(new Uint8Array(x))) : non(new Error('Document impossible à créer.'))), 'image/jpeg', 0.92))));
+  const morceaux = [], enc = new TextEncoder(), pos = [];
+  let taille = 0;
+  const ecrire = (x) => { const b = typeof x === 'string' ? enc.encode(x) : x; morceaux.push(b); taille += b.length; };
+  const obj = (n, corps) => { pos[n] = taille; ecrire(n + ' 0 obj\n'); corps.forEach(ecrire); ecrire('\nendobj\n'); };
+  const n = toiles.length;
+  ecrire('%PDF-1.4\n');
+  obj(1, ['<< /Type /Catalog /Pages 2 0 R >>']);
+  obj(2, ['<< /Type /Pages /Count ' + n + ' /Kids [' + toiles.map((_, i) => (3 + 3 * i) + ' 0 R').join(' ') + '] >>']);
+  toiles.forEach((t, i) => {
+    const p = 3 + 3 * i, flux = 'q 842 0 0 595 0 0 cm /Im0 Do Q';
+    obj(p, ['<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /XObject << /Im0 ' + (p + 1) + ' 0 R >> >> /Contents ' + (p + 2) + ' 0 R >>']);
+    obj(p + 1, ['<< /Type /XObject /Subtype /Image /Width ' + t.width + ' /Height ' + t.height + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpeg[i].length + ' >>\nstream\n', jpeg[i], '\nendstream']);
+    obj(p + 2, ['<< /Length ' + flux.length + ' >>\nstream\n' + flux + '\nendstream']);
+  });
+  const debut = taille, total = 3 + 3 * n;
+  ecrire('xref\n0 ' + total + '\n0000000000 65535 f \n');
+  for (let i = 1; i < total; i++) ecrire(String(pos[i]).padStart(10, '0') + ' 00000 n \n');
+  ecrire('trailer\n<< /Size ' + total + ' /Root 1 0 R >>\nstartxref\n' + debut + '\n%%EOF');
+  return new Blob(morceaux, { type: 'application/pdf' });
+}
+
+// fenêtre : aperçu des pages, partage et enregistrement du PDF
+function fenetreReleve(d, nomFichier) {
+  const zone = h('div', { class: 'releve-pages' }, h('p', { class: 'note' }, 'Préparation du document…')), actions = h('div', { class: 'actions' });
+  fenetre('Document A4 · ' + d.periode, () => [actions, zone, h('p', { class: 'note' }, 'Dans WhatsApp, choisissez ensuite le propriétaire : le document ne choisit pas le contact tout seul.')]);
+  essayer(async () => {
+    await polices();
+    const toiles = dessinerReleve(d), pdf = await pdfDePages(toiles), fichier = new File([pdf], nomFichier, { type: 'application/pdf' }), adresse = URL.createObjectURL(pdf);
+    const images = await Promise.all(toiles.map((t) => new Promise((ok) => t.toBlob((b) => ok(URL.createObjectURL(b)), 'image/jpeg', 0.8))));
+    zone.replaceChildren(...images.map((u, i) => h('img', { src: u, alt: 'Page ' + (i + 1) })));
+    if (navigator.canShare && navigator.canShare({ files: [fichier] })) actions.append(bouton('Envoyer le document (WhatsApp)', () => {
+      navigator.share({ files: [fichier] }).catch((e) => { if (e.name !== 'AbortError') annonce('Le partage n’a pas marché : enregistrez le PDF.', 'erreur'); });
+    }, 'plein'));
+    actions.append(h('a', { class: 'btn' + (actions.children.length ? '' : ' plein'), href: adresse, download: nomFichier }, 'Enregistrer le PDF'), h('a', { class: 'btn', href: adresse, target: '_blank', rel: 'noopener' }, 'Ouvrir / imprimer'));
+  });
+}
 // ---------- Pages
 const choix_ = { imm: 1, banque: 2, annee: new Date().getFullYear(), anDep: 0, anBanque: 0, periode: 'a' };
 const lecture = () => MOI.role === 'consultation';
@@ -1370,12 +1540,12 @@ function pageCautions() {
 
 // ----- Dépenses
 const CATEGORIES = [['gardien', 'Salaire gardien'], ['travaux', 'Travaux et réparations'], ['vidange', 'Vidange'], ['impots', 'Impôts'], ['eau_electricite', 'Eau et électricité'], ['autre', 'Autre']];
-function depense(imm, d) {
+function depense(imm, d, dateDef) {
   saisir(d ? 'Modifier la dépense' : 'Nouvelle dépense · ' + immeuble(imm).nom, [
     { n: 'categorie', t: 'Catégorie', type: 'liste', v: d ? d.categorie : 'travaux', options: CATEGORIES },
     { n: 'libelle', t: 'Détail', v: d ? d.libelle : '', requis: true },
     { n: 'montant', t: 'Montant (F)', type: 'montant', v: d ? d.montant : '', requis: true },
-    { n: 'date', t: 'Date (décide de la situation)', type: 'date', v: d ? d.date : aujourdhui(), requis: true },
+    { n: 'date', t: 'Date (décide de la situation)', type: 'date', v: d ? d.date : dateDef || aujourdhui(), requis: true },
     { n: 'logement_id', t: 'Logement', type: 'liste', v: d ? d.logement_id || '' : '', options: [['', 'Tout l’immeuble'], ...logementsDe(imm).map((l) => [l.id, l.code])] },
     { n: 'debut', t: 'Période, du mois (gardien)', type: 'mois', v: d && d.periode_debut ? d.periode_debut.slice(0, 7) : '' },
     { n: 'fin', t: 'Période, au mois', type: 'mois', v: d && d.periode_fin ? d.periode_fin.slice(0, 7) : '' },
@@ -1525,17 +1695,29 @@ function choisirMois(imm, { nom, libelle, debut, fin, sauf }, envoyer) {
     return zone;
   });
 }
+// loyers dus jusqu'au mois en cours (au plus la fin de la situation) : les cases sont prêtes à remplir
+async function preparerMois(y) {
+  const l = moisAPreparer(Math.min(y, cleMois(aujourdhui())));
+  if (l.length) { await api.completer('mois_loyer', l, 'bail_id,mois'); await charger(['mois_loyer']); }
+}
+// date proposée pour une dépense saisie depuis une situation : aujourd'hui si elle tombe dans la période
+function dateDansPeriode(a, z) {
+  const k = cleMois(aujourdhui());
+  return k < a ? isoMois(a) : k > z ? isoMois(z).slice(0, 8) + '28' : aujourdhui();
+}
 function nouvelleSituation(imm) {
   const fins = D.situations.filter((s) => s.immeuble_id === imm).map((s) => cleMois(s.fin));
   const a = fins.length ? Math.max(...fins) + 1 : cleMois(aujourdhui());
   choisirMois(imm, { nom: 'Nouvelle situation · ' + immeuble(imm).nom, libelle: 'Créer la situation', debut: a, fin: Math.max(a, cleMois(aujourdhui())) }, async (x, y) => {
     const s = await api.ajouter('situations', { immeuble_id: imm, debut: isoMois(x), fin: isoMois(y) });
+    await preparerMois(y);
     await charger(['situations']); location.hash = '#/situation/' + s.id;
   });
 }
 function changerMois(s) {
   choisirMois(s.immeuble_id, { nom: 'Changer les mois · ' + immeuble(s.immeuble_id).nom, libelle: 'Enregistrer ces mois', debut: cleMois(s.debut), fin: cleMois(s.fin), sauf: s.id }, async (x, y) => {
     await api.modifier('situations', { id: s.id }, { debut: isoMois(x), fin: isoMois(y) });
+    await preparerMois(y);
     delete choix_.moisSit; await charger(['situations']); afficher();
   });
 }
@@ -1592,22 +1774,35 @@ function pageSituation(id) {
     '*Net : ' + f(v.net) + ' F*', 'Versé : ' + f(verse) + ' F', reste >= 0 ? 'Reste à verser : ' + f(reste) + ' F' : 'Versé en plus : ' + f(-reste) + ' F',
     ...obs.filter((o) => o.valide).map((o) => 'Note : ' + o.texte)]).join('\n');
   const numero = proprio(immeuble(imm).proprietaire_id).telephone;
+  const donneesReleve = () => ({
+    societe: parametre('nom_societe'), immeuble: immeuble(imm).nom, periode: vm ? nomMois(vm.a) : periode, statut: validee ? 'Situation validée' : 'Situation non validée',
+    proprietaire: proprio(immeuble(imm).proprietaire_id).nom, date: jour(aujourdhui()), agent: parametre('agence_nom') || 'Sidibé', pourcent: parametre('commission_pourcent') || 5,
+    vue: vm || v, mois: vm ? [vm] : plusieurs ? detail.mois.map((x) => ({ ...x, nom: nomMois(x.a) })) : null,
+    ...(vm || (lecture() && !MOI.voit_finances) ? {} : {
+      verse, reste, versements: vers.map((o) => ({ date: jour(o.date), mode: MODES_OP.find((x) => x[0] === o.mode)[1], motif: o.motif + (o.hors_situation ? ' (dont ' + f(o.hors_situation) + ' hors situation)' : ''), montant: o.montant - o.hors_situation })),
+      commissionPayee: s.commission_payee_le ? 'payée le ' + jour(s.commission_payee_le) : 'pas encore payée', observations: obs.filter((o) => o.valide).map((o) => o.texte) }) });
   return [
     h('p', { class: 'ecran' }, h('a', { href: '#/situations', onclick: () => { choix_.imm = imm; } }, '‹ Situations')),
     h('div', { class: 'titre ecran' }, h('div', null, validee ? pastille('Validée', 'vert') : pastille('À valider', 'jaune')), h('div', { class: 'actions' },
-      bouton('Imprimer', () => window.print()), lecture() ? null : [lienWa('Envoyer au propriétaire', numero, message), lienWa('Envoyer à Sidibé', parametre('whatsapp_agent'), message),
+      bouton('Document A4 (PDF)', () => fenetreReleve(donneesReleve(), 'situation-' + immeuble(imm).nom.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '-') + '-' + (vm ? isoMois(vm.a).slice(0, 7) : s.debut.slice(0, 7) + '_' + s.fin.slice(0, 7)) + '.pdf'), 'plein'),
+      bouton('Imprimer', () => window.print()), lecture() ? null : [
+      bouton('Ajouter une dépense', () => depense(imm, null, dateDansPeriode(vm ? vm.a : cleMois(s.debut), vm ? vm.z : cleMois(s.fin)))),
+      bouton('Payer un arriéré', () => fenetre('Arriérés à payer · ' + immeuble(imm).nom, () => [h('p', { class: 'note' }, 'L’argent reçu paie les plus anciens loyers en premier.'), listeDettes(imm, false)])),
+      ],
+      lecture() ? null : [lienWa('Envoyer au propriétaire', numero, message), lienWa('Envoyer à Sidibé', parametre('whatsapp_agent'), message),
       vm ? null : [!validee && !s.detail ? bouton('Changer les mois', () => changerMois(s)) : null,
       validee ? bouton('Mettre à jour', () => valider(true), 'plein') : null,
       validee ? bouton('Rouvrir', () => confirmer('Rouvrir cette situation ? Les chiffres seront recalculés à partir des saisies.', 'Rouvrir', () => maj({ statut: 'brouillon', validee_le: null, total: null, commission: null, depenses: null, net: null }))) : bouton('Valider', () => valider(false), 'plein'),
       !validee && !s.detail && !vers.length && !obs.length ? bouton('Supprimer', () => confirmer('Supprimer cette situation vide ?', 'Supprimer', async () => { await api.supprimer('situations', { id: s.id }); await charger(['situations']); location.hash = '#/situations'; }, 'danger'), 'danger') : null]])),
     onglets,
-    vm ? carte(enTete(imm, periodeTxt(vm.a, vm.a)), h('h3', { class: 'ecran' }, nomMois(vm.a)), grille(vm), legende(), comptes(vm, true),
+    vm ? carte(enTete(imm, periodeTxt(vm.a, vm.a)), h('h3', { class: 'ecran' }, nomMois(vm.a)), grille(vm, { auClic: !validee && !lecture() ? ouvrirMois : null }), legende(), comptes(vm, true),
       h('p', { class: 'note' }, 'Loyers tels qu’ils étaient à la fin du mois. Un loyer payé plus tard est compté dans le mois où l’argent est reçu.'),
       lecture() ? null : h('p', { class: 'ecran' }, h('a', { class: 'btn petit', href: '#/depenses', onclick: () => { choix_.imm = imm; choix_.anDep = Math.floor(vm.a / 12); } }, 'Ajouter ou corriger une dépense'))) : null,
     !vm && plusieurs ? carte(enTete(imm, periode), titre('Mois par mois'), tableauMois(detail.mois, voirMois),
       detail.ecart ? h('p', { class: 'erreur' }, 'Des saisies ont changé depuis la validation : le détail par mois ne redonne plus les chiffres validés ci-dessous.') : null,
       h('p', { class: 'note ecran' }, 'Touchez un mois pour le vérifier. Chaque dépense compte dans le mois de sa date.')) : null,
-    vm ? null : carte(plusieurs ? null : enTete(imm, periode), grille(v), legende(), comptes(v)),
+    vm ? null : carte(plusieurs ? null : enTete(imm, periode), grille(v, { auClic: !validee && !lecture() ? ouvrirMois : null }), legende(),
+      !validee && !lecture() ? h('p', { class: 'note ecran' }, 'Touchez une case pour changer son état (dette, payé, effacée) ou encaisser.') : null, comptes(v)),
     vm || (lecture() && !MOI.voit_finances) ? null : carte(titre('Versements', lecture() ? null : h('a', { class: 'btn petit ecran', href: '#/banque', onclick: () => { choix_.banque = imm; } }, 'Ajouter dans « Banque »')),
       tableau([['Date'], ['Mode'], ['Motif'], ['Compté', 'd']], vers.map((o) => [jour(o.date), MODES_OP.find((x) => x[0] === o.mode)[1], o.motif + (o.hors_situation ? ' (dont ' + f(o.hors_situation) + ' hors situation)' : ''), f(o.montant - o.hors_situation)]), { vide: 'Aucun versement rattaché.' }),
       h('div', { class: 'comptes' }, h('div', { class: 'ligne net' }, h('span', null, reste >= 0 ? 'Reste à verser' : 'Versé en plus'), h('strong', null, f(Math.abs(reste)) + ' F'))),
