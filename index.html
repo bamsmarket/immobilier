@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-xux+HS9z6C6SxP9eJdOIjzRrGwjOZIeFmivCzHBTqkE='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://rxwbfciljrholydsikfq.supabase.co">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-2MM2uND3jf6VchBFDDYx1CGQGuKl06kf8udxC6l6Qd4='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://rxwbfciljrholydsikfq.supabase.co">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -162,6 +162,7 @@ tr.mois td { background: #E3EDE9; border-top: 2px solid var(--vert); }
   button.case { border: 0; }
   tr, .comptes { break-inside: avoid; }
 }
+tr.sous td { color: #5F6E69; font-size: 14px; }
 </style>
 </head>
 <body>
@@ -1595,14 +1596,14 @@ function pageDepenses() {
 const TYPES_OP = [['versement', 'Versement au propriétaire'], ['depot', 'Autre dépôt'], ['retrait', 'Retrait de la banque'], ['depense', 'Dépense payée depuis la banque']];
 const MODES_OP = [['banque', 'Banque BSIC'], ['main', 'Main propre'], ['or', 'Remis à Ali (or)']];
 const libelleSituation = (s) => periodeTxt(cleMois(s.debut), cleMois(s.fin));
-function operation(imm, o) {
+function operation(imm, o, compte) {
   const commun = !imm;
   saisir(o ? 'Modifier l’opération' : 'Nouvelle opération · ' + (commun ? 'Commun' : immeuble(imm).nom), [
     { n: 'type', t: 'Opération', type: 'liste', v: o ? o.type : 'versement', options: TYPES_OP },
-    { n: 'mode', t: 'Mode (retraits et dépenses : toujours banque)', type: 'liste', v: o ? o.mode : 'banque', options: MODES_OP },
+    { n: 'mode', t: 'Mode (retraits et dépenses : toujours banque)', type: 'liste', v: o ? o.mode : 'banque', options: o && o.mode === 'or' ? MODES_OP : MODES_OP.filter((x) => x[0] !== 'or') },
     { n: 'montant', t: 'Montant (F)', type: 'montant', v: o ? o.montant : '', requis: true },
     { n: 'date', t: 'Date', type: 'date', v: o ? o.date : aujourdhui(), requis: true },
-    commun ? { n: 'proprietaire_id', t: 'Propriétaire', type: 'liste', v: o ? o.proprietaire_id : D.proprietaires[0].id, options: D.proprietaires.map((p) => [p.id, p.nom]) }
+    commun ? { n: 'proprietaire_id', t: 'Propriétaire', type: 'liste', v: o ? o.proprietaire_id : compte ? compte.id : D.proprietaires[0].id, options: D.proprietaires.map((p) => [p.id, p.nom]) }
       : { n: 'situation_id', t: 'Situation concernée', type: 'liste', v: o ? o.situation_id || '' : '', options: [['', 'Aucune'], ...D.situations.filter((s) => s.immeuble_id === imm).sort((a, b) => b.debut.localeCompare(a.debut)).map((s) => [s.id, libelleSituation(s)])] },
     { n: 'hors_situation', t: 'Dont hors situation, ex. caution (F)', type: 'montant', v: o ? o.hors_situation : 0 },
     { n: 'motif', t: 'Motif', v: o ? o.motif : '' }, { n: 'note', t: 'Note', type: 'long', v: o ? o.note : '' },
@@ -1625,30 +1626,45 @@ function bilan(l) {
   const dep = s((o) => entre(o) && o.mode === 'banque'), ret = s((o) => o.type === 'retrait'), dpn = s((o) => o.type === 'depense');
   return { dep, ret, dpn, solde: dep - ret - dpn, or: s((o) => entre(o) && o.mode === 'or'), main: s((o) => entre(o) && o.mode === 'main') };
 }
+// comptes de banque : un par propriétaire (Dioumanéra seul ; Yirimadio et ACI ensemble)
+function comptesBanque() {
+  return D.proprietaires.map((p) => ({ id: p.id, immeubles: D.immeubles.filter((i) => i.proprietaire_id === p.id).sort((a, b) => a.id - b.id) }))
+    .filter((c) => c.immeubles.length).map((c) => ({ ...c, nom: c.immeubles.length > 1 ? 'Compte commun · ' + c.immeubles.slice().reverse().map((i) => i.nom.replace(/^Baco Djicoroni /, '')).join(' + ') : c.immeubles[0].nom }))
+    .sort((a, b) => a.immeubles[0].id - b.immeubles[0].id);
+}
+const operationsDuCompte = (c) => D.operations.filter((o) => (o.immeuble_id ? c.immeubles.some((i) => i.id === o.immeuble_id) : o.proprietaire_id === c.id));
 function pageBanque() {
-  const id = choix_.banque;
-  const toutes = D.operations.filter((o) => (o.immeuble_id || 0) === id);
+  const comptes = comptesBanque();
+  const aPart = (id) => (comptes.find((c) => c.immeubles.some((i) => i.id === id)) || comptes[0]);
+  const compte = comptes.find((c) => c.id === choix_.compteBanque) || aPart(choix_.banque);
+  const multi = compte.immeubles.length > 1;
+  const toutes = operationsDuCompte(compte);
   const ans = [...new Set(toutes.map((o) => Number(o.date.slice(0, 4))))].sort((a, b) => b - a);
   const l = toutes.filter((o) => !choix_.anBanque || o.date.startsWith(String(choix_.anBanque))).sort((a, b) => b.date.localeCompare(a.date));
   const b = bilan(l);
-  const communs = D.operations.filter((o) => !o.immeuble_id), montrerCommun = !lecture() || communs.length;
-  const lignesTous = [...D.immeubles.slice().sort((x, y) => x.id - y.id).map((i) => [i.nom, D.operations.filter((o) => o.immeuble_id === i.id)]), ...(montrerCommun ? [['Commun', communs]] : [])]
-    .map(([n, ops]) => { const x = bilan(ops); return [n, f(x.dep), f(x.ret + x.dpn), f(x.solde), f(x.or), f(x.main)]; });
+  const ligne = (n, ops, sous) => { const x = bilan(ops); return { genre: sous ? 'sous' : '', cases: [sous ? '   ' + n : h('strong', null, n), f(x.dep), f(x.ret + x.dpn), f(x.solde), f(x.main)] }; };
+  const lignesTous = comptes.flatMap((c) => [ligne(c.nom, operationsDuCompte(c)),
+    ...(c.immeubles.length > 1 ? [...c.immeubles.map((i) => ligne(i.nom, D.operations.filter((o) => o.immeuble_id === i.id), true)),
+      ...(D.operations.some((o) => !o.immeuble_id && o.proprietaire_id === c.id) ? [ligne('Sans immeuble précis', D.operations.filter((o) => !o.immeuble_id && o.proprietaire_id === c.id), true)] : [])] : [])]);
   const t = bilan(D.operations);
-  return [ongletsImm(id, (v) => { choix_.banque = v; choix_.anBanque = 0; afficher(); }, montrerCommun ? [[0, 'Commun']] : []),
-    carte(titre('Banque et versements', liste([[0, 'Toutes les années'], ...ans.map((a) => [a, a])], choix_.anBanque, (v) => { choix_.anBanque = Number(v); afficher(); }, 'Année'), lecture() ? null : bouton('Ajouter une opération', () => operation(id), 'plein')),
-      id ? h('p', { class: 'sous' }, 'Propriétaire : ' + proprio(immeuble(id).proprietaire_id).nom) : null,
+  const ajouter = () => (multi ? fenetre('Pour quel immeuble ?', (w) => [h('div', { class: 'actions' },
+    ...compte.immeubles.map((i) => bouton(i.nom, () => { fermer(w); operation(i.id, null, compte); }, 'plein')),
+    bouton('Aucun précis (compte commun)', () => { fermer(w); operation(0, null, compte); }))]) : operation(compte.immeubles[0].id, null, compte));
+  return [choix(comptes.map((c) => [c.id, c.nom]), compte.id, (v) => { choix_.compteBanque = v; choix_.banque = comptes.find((c) => c.id === v).immeubles[0].id; choix_.anBanque = 0; afficher(); }),
+    carte(titre(compte.nom, liste([[0, 'Toutes les années'], ...ans.map((a) => [a, a])], choix_.anBanque, (v) => { choix_.anBanque = Number(v); afficher(); }, 'Année'), lecture() ? null : bouton('Ajouter une opération', ajouter, 'plein')),
+      h('p', { class: 'sous' }, 'Propriétaire : ' + proprio(compte.id).nom + (multi ? ' · un seul compte pour ' + compte.immeubles.map((i) => i.nom).join(' et ') : '')),
       h('div', { class: 'chiffres' }, chiffre('Entré en banque', f(b.dep), 'vert'), chiffre('Retiré', f(b.ret), b.ret ? 'rouge' : ''), chiffre('Dépensé depuis la banque', f(b.dpn)),
-        chiffre('Solde des lignes affichées', f(b.solde)), chiffre('Remis en or', f(b.or)), chiffre('Main propre', f(b.main))),
+        chiffre('Solde en banque', f(b.solde)), chiffre('Remis en main propre', f(b.main))),
+      h('p', { class: 'note' }, 'Remis en main propre : argent donné au propriétaire sans passer par la banque. Il ne change pas le solde en banque.'),
       tableau([['Date'], ['Opération'], ['Mode'], ['Motif et note'], ['Montant', 'd'], ['']], l.map((o) => {
         const s = o.situation_id && D.situations.find((x) => x.id === o.situation_id);
         return { genre: o.annule ? 'annule' : '', cases: [jour(o.date), pastille(TYPES_OP.find((x) => x[0] === o.type)[1], { versement: 'vert', depot: 'cyan', retrait: 'rouge', depense: 'orange' }[o.type]),
-          MODES_OP.find((x) => x[0] === o.mode)[1], [h('strong', null, o.motif || '–'), h('br'), h('small', null, [s ? 'Situation ' + libelleSituation(s) : '', o.hors_situation ? 'dont ' + f(o.hors_situation) + ' hors situation' : '', o.annule ? 'ANNULÉE' : '', o.note].filter(Boolean).join(' · '))],
+          MODES_OP.find((x) => x[0] === o.mode)[1], [h('strong', null, o.motif || '–'), h('br'), h('small', null, [multi ? (o.immeuble_id ? immeuble(o.immeuble_id).nom : 'Sans immeuble précis') : '', s ? 'Situation ' + libelleSituation(s) : '', o.hors_situation ? 'dont ' + f(o.hors_situation) + ' hors situation' : '', o.annule ? 'ANNULÉE' : '', o.note].filter(Boolean).join(' · '))],
           f(o.montant), lecture() ? '' : h('div', { class: 'actions' }, o.justificatif ? bouton('Reçu', () => voirFichier('justificatifs', o.justificatif), 'petit') : null,
-            o.annule ? null : bouton('Modifier', () => operation(o.immeuble_id || 0, o), 'petit'), bouton(o.annule ? 'Rétablir' : 'Annuler', basculer('operations', o, 'cette opération'), 'petit' + (o.annule ? '' : ' danger')))] };
+            o.annule ? null : bouton('Modifier', () => operation(o.immeuble_id || 0, o, compte), 'petit'), bouton(o.annule ? 'Rétablir' : 'Annuler', basculer('operations', o, 'cette opération'), 'petit' + (o.annule ? '' : ' danger')))] };
       }), { vide: 'Aucune opération notée.' })),
-    carte(titre('Immeubles réunis'), tableau([['Immeuble'], ['Entré en banque', 'd'], ['Sorti', 'd'], ['Solde', 'd'], ['Remis en or', 'd'], ['Main propre', 'd']], lignesTous,
-      { pied: [['Total', f(t.dep), f(t.ret + t.dpn), f(t.solde), f(t.or), f(t.main)]] }), h('p', { class: 'note' }, 'Calculé à partir des opérations saisies, pas du relevé officiel de la banque.'))];
+    comptes.length > 1 ? carte(titre('Comptes réunis'), tableau([['Compte'], ['Entré en banque', 'd'], ['Sorti', 'd'], ['Solde', 'd'], ['Main propre', 'd']], lignesTous,
+      { pied: [['Total', f(t.dep), f(t.ret + t.dpn), f(t.solde), f(t.main)]] }), h('p', { class: 'note' }, 'Calculé à partir des opérations saisies, pas du relevé officiel de la banque.')) : null];
 }
 // ---------- Situations
 const vueSituation = (s) => (s.statut === 'validee' && figee(s)) || calculer(s.immeuble_id, cleMois(s.debut), cleMois(s.fin));
@@ -1803,7 +1819,7 @@ function pageSituation(id) {
       h('p', { class: 'note ecran' }, 'Touchez un mois pour le vérifier. Chaque dépense compte dans le mois de sa date.')) : null,
     vm ? null : carte(plusieurs ? null : enTete(imm, periode), grille(v, { auClic: !validee && !lecture() ? ouvrirMois : null }), legende(),
       !validee && !lecture() ? h('p', { class: 'note ecran' }, 'Touchez une case pour changer son état (dette, payé, effacée) ou encaisser.') : null, comptes(v)),
-    vm || (lecture() && !MOI.voit_finances) ? null : carte(titre('Versements', lecture() ? null : h('a', { class: 'btn petit ecran', href: '#/banque', onclick: () => { choix_.banque = imm; } }, 'Ajouter dans « Banque »')),
+    vm || (lecture() && !MOI.voit_finances) ? null : carte(titre('Versements', lecture() ? null : h('a', { class: 'btn petit ecran', href: '#/banque', onclick: () => { choix_.banque = imm; delete choix_.compteBanque; } }, 'Ajouter dans « Banque »')),
       tableau([['Date'], ['Mode'], ['Motif'], ['Compté', 'd']], vers.map((o) => [jour(o.date), MODES_OP.find((x) => x[0] === o.mode)[1], o.motif + (o.hors_situation ? ' (dont ' + f(o.hors_situation) + ' hors situation)' : ''), f(o.montant - o.hors_situation)]), { vide: 'Aucun versement rattaché.' }),
       h('div', { class: 'comptes' }, h('div', { class: 'ligne net' }, h('span', null, reste >= 0 ? 'Reste à verser' : 'Versé en plus'), h('strong', null, f(Math.abs(reste)) + ' F'))),
       h('p', null, 'Commission de Sidibé : ' + (s.commission_payee_le ? 'payée (' + jour(s.commission_payee_le) + ')' : 'pas encore payée') + ' '),
