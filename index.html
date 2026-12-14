@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-2MM2uND3jf6VchBFDDYx1CGQGuKl06kf8udxC6l6Qd4='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://rxwbfciljrholydsikfq.supabase.co">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-/xYb2Gw+RxXie+bLJCQqGfsGVTGhS+oIEPKW5mUr1uI='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://rxwbfciljrholydsikfq.supabase.co">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -1596,17 +1596,17 @@ function pageDepenses() {
 const TYPES_OP = [['versement', 'Versement au propriétaire'], ['depot', 'Autre dépôt'], ['retrait', 'Retrait de la banque'], ['depense', 'Dépense payée depuis la banque']];
 const MODES_OP = [['banque', 'Banque BSIC'], ['main', 'Main propre'], ['or', 'Remis à Ali (or)']];
 const libelleSituation = (s) => periodeTxt(cleMois(s.debut), cleMois(s.fin));
-function operation(imm, o, compte) {
+function operation(imm, o, compte, pre = {}) {
   const commun = !imm;
   saisir(o ? 'Modifier l’opération' : 'Nouvelle opération · ' + (commun ? 'Commun' : immeuble(imm).nom), [
     { n: 'type', t: 'Opération', type: 'liste', v: o ? o.type : 'versement', options: TYPES_OP },
     { n: 'mode', t: 'Mode (retraits et dépenses : toujours banque)', type: 'liste', v: o ? o.mode : 'banque', options: o && o.mode === 'or' ? MODES_OP : MODES_OP.filter((x) => x[0] !== 'or') },
-    { n: 'montant', t: 'Montant (F)', type: 'montant', v: o ? o.montant : '', requis: true },
+    { n: 'montant', t: 'Montant (F)', type: 'montant', v: o ? o.montant : pre.montant || '', requis: true },
     { n: 'date', t: 'Date', type: 'date', v: o ? o.date : aujourdhui(), requis: true },
     commun ? { n: 'proprietaire_id', t: 'Propriétaire', type: 'liste', v: o ? o.proprietaire_id : compte ? compte.id : D.proprietaires[0].id, options: D.proprietaires.map((p) => [p.id, p.nom]) }
-      : { n: 'situation_id', t: 'Situation concernée', type: 'liste', v: o ? o.situation_id || '' : '', options: [['', 'Aucune'], ...D.situations.filter((s) => s.immeuble_id === imm).sort((a, b) => b.debut.localeCompare(a.debut)).map((s) => [s.id, libelleSituation(s)])] },
+      : { n: 'situation_id', t: 'Situation concernée', type: 'liste', v: o ? o.situation_id || '' : pre.situation_id || '', options: [['', 'Aucune'], ...D.situations.filter((s) => s.immeuble_id === imm).sort((a, b) => b.debut.localeCompare(a.debut)).map((s) => [s.id, libelleSituation(s)])] },
     { n: 'hors_situation', t: 'Dont hors situation, ex. caution (F)', type: 'montant', v: o ? o.hors_situation : 0 },
-    { n: 'motif', t: 'Motif', v: o ? o.motif : '' }, { n: 'note', t: 'Note', type: 'long', v: o ? o.note : '' },
+    { n: 'motif', t: 'Motif', v: o ? o.motif : pre.motif || '' }, { n: 'note', t: 'Note', type: 'long', v: o ? o.note : '' },
     { n: 'photo', t: 'Photo du reçu', type: 'photo', accept: 'image/*,application/pdf' },
   ], 'Enregistrer', async (v) => {
     if (!v.montant) throw new Error('Le montant doit être plus grand que 0.');
@@ -1772,6 +1772,8 @@ function pageSituation(id) {
   const voirMois = (k) => { choix_.moisSit = { id: s.id, k }; afficher(); };
   const onglets = plusieurs ? h('div', { class: 'ecran' }, choix([[0, 'Total global'], ...detail.mois.map((x) => [x.a, MOIS_C[x.a % 12]])], vm ? vm.a : 0, voirMois)) : null;
   const maj = async (valeurs) => { await api.modifier('situations', { id: s.id }, valeurs); await charger(['situations']); afficher(); };
+  // versement déjà prêt : montant du net restant, date du jour, rattaché à cette situation ; il reste à l'enregistrer
+  const versementPret = (montant) => operation(imm, null, null, { montant, motif: 'Situation ' + periode, situation_id: s.id });
   const valider = (maj_) => confirmer(maj_ ? 'Mettre à jour la situation ' + periode + ' ? Les chiffres sont recalculés avec les dépenses et paiements saisis depuis la validation, puis figés de nouveau.'
     : 'Valider la situation ' + periode + ' ? Les chiffres seront figés et Sidibé ne pourra plus modifier cette période. ' +
     (vers.length ? '' : 'Attention : aucun versement n’y est encore rattaché. ') + 'Vérifiez que toutes les dépenses sont saisies.', maj_ ? 'Mettre à jour' : 'Valider la situation', async () => {
@@ -1779,6 +1781,7 @@ function pageSituation(id) {
     const c = calculer(imm, cleMois(s.debut), cleMois(s.fin));
     const vue = { ...copieVue(c), mois: moisCalcules(imm, c.a, c.z).map(copieVue) };
     await maj({ statut: 'validee', validee_le: new Date().toISOString(), total: c.total, commission: c.commission, depenses: c.dep, net: c.net, detail: { format: 2, anciennes: c.anciennes, vue } });
+    if (!maj_ && !vers.length && c.net > 0) setTimeout(() => versementPret(c.net), 400);
   });
   const debutMsg = (titreMsg) => ['*' + parametre('nom_societe') + '*', titreMsg + (validee ? '' : ' (non validée)'), ''];
   const lignesDep = (x) => x.depenses.map((d) => '• ' + d.libelle + ' : ' + f(d.montant));
@@ -1822,6 +1825,7 @@ function pageSituation(id) {
     vm || (lecture() && !MOI.voit_finances) ? null : carte(titre('Versements', lecture() ? null : h('a', { class: 'btn petit ecran', href: '#/banque', onclick: () => { choix_.banque = imm; delete choix_.compteBanque; } }, 'Ajouter dans « Banque »')),
       tableau([['Date'], ['Mode'], ['Motif'], ['Compté', 'd']], vers.map((o) => [jour(o.date), MODES_OP.find((x) => x[0] === o.mode)[1], o.motif + (o.hors_situation ? ' (dont ' + f(o.hors_situation) + ' hors situation)' : ''), f(o.montant - o.hors_situation)]), { vide: 'Aucun versement rattaché.' }),
       h('div', { class: 'comptes' }, h('div', { class: 'ligne net' }, h('span', null, reste >= 0 ? 'Reste à verser' : 'Versé en plus'), h('strong', null, f(Math.abs(reste)) + ' F'))),
+      !lecture() && reste > 0 ? h('div', { class: 'actions ecran' }, bouton('Verser ' + f(reste) + ' F (déjà rempli)', () => versementPret(reste), 'plein')) : null,
       h('p', null, 'Commission de Sidibé : ' + (s.commission_payee_le ? 'payée (' + jour(s.commission_payee_le) + ')' : 'pas encore payée') + ' '),
       lecture() ? null : h('div', { class: 'actions ecran' }, bouton(s.commission_payee_le ? 'Corriger la date de paiement' : 'Noter la commission payée', () => saisir('Commission de Sidibé', [
         { n: 'date', t: 'Payée le (vide si pas payée)', type: 'date', v: s.commission_payee_le || aujourdhui() }], 'Enregistrer', (x) => maj({ commission_payee_le: x.date || null })), 'petit'))),
